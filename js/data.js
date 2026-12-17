@@ -13,6 +13,7 @@ window.PORTFOLIO_DATA = {
         "NestJS",
         "Django",
         "Laravel",
+        "Drupal",
         "REST APIs",
         "TypeORM",
         "GraphQL",
@@ -31,7 +32,8 @@ window.PORTFOLIO_DATA = {
         "Vue.js (v3.2)",
         "Tailwind CSS",
         "React Native / Expo",
-        "jQuery (v3.5)"
+        "jQuery (v3.5)",
+        "AJAX"
       ]
     },
     {
@@ -75,58 +77,57 @@ window.PORTFOLIO_DATA = {
 
   experience: [
     {
-      role: "Senior Software Developer",
-      company: "Cloudvalley Technologies LLP",
-      period: "Aug 2022 – Present",
+      role: "Development Team Lead",
+      company: "Tamilzorous Private Limited",
+      period: "Oct 2024 – Present",
       current: true,
       summary:
-        "Leading full stack engineering and enterprise delivery across automotive service operations, multi-tenant textile ERP, healthcare, and enterprise ticketing platforms.",
+        "Leading technical planning, architecture, and hands-on full stack delivery for enterprise applications and multi-tenant SaaS platforms.",
       highlights: [
-        "Develop enterprise applications across automotive service operations, textile ERP, healthcare, and ticketing, translating domain requirements into APIs, data models, and application workflows.",
-        "Design and implement backend modules, frontend features, role-based access control (RBAC), authentication flows, and third-party system integrations.",
-        "Contribute to database schema design, migration planning, technical task breakdown, and development coordination across project teams.",
-        "Support QA, UAT, and production readiness by investigating integration defects, environment configuration, deployment issues, and security requirements."
+        "Lead technical planning, task breakdown, and development coordination for enterprise applications and multi-tenant SaaS platforms.",
+        "Design APIs, data models, authentication, and integrations; contribute hands-on to full stack implementation and defect resolution.",
+        "Coordinate QA/UAT, release readiness, environment configuration, and security remediation with cross-functional teams."
       ],
-      tags: ["Node.js", "NestJS", "React", "TypeORM", "PostgreSQL", "AWS"]
+      tags: ["Node.js", "NestJS", "React", "TypeORM", "PostgreSQL", "AWS", "Multi-Tenancy"]
     },
     {
-      role: "Web Application Developer",
-      company: "Tamilzorous Info Tech",
-      period: "Dec 2020 – Jul 2022",
+      role: "Senior Software Developer",
+      company: "Cloudvalley Technologies",
+      period: "Aug 2022 – Aug 2024",
       current: false,
       summary:
-        "Built and maintained full stack web applications and RESTful services across business management, streaming, and industry workflows.",
+        "Delivered full stack web applications, backend APIs, database designs, and core business workflows across enterprise engagements.",
       highlights: [
-        "Developed full stack web applications using Python/Django, React.js, PHP/Laravel, PostgreSQL, and MySQL.",
-        "Implemented RESTful APIs, role-based workflows, and database-backed operational dashboards."
+        "Contributed to full stack web applications, backend APIs, database design, and business workflow implementation.",
+        "Supported application debugging, feature delivery, and cross-functional development."
       ],
-      tags: ["Django", "React.js", "Laravel", "PostgreSQL", "MySQL"]
+      tags: ["Node.js", "NestJS", "React", "Django", "PostgreSQL", "REST APIs"]
     },
     {
-      role: "Magento Developer",
+      role: "Magento / Web Developer",
       company: "Success Resources India",
-      period: "Oct 2019 – Nov 2020",
+      period: "Oct 2019 – Aug 2022",
       current: false,
       summary:
-        "Developed and customized e-commerce storefronts, modules, and backend integrations on Magento and PHP.",
+        "Engineered Magento websites, custom modules, multi-site storefronts, and scalable PHP applications.",
       highlights: [
-        "Built and maintained e-commerce features, product catalogs, and customer/order workflows on Magento.",
-        "Optimized PHP backend modules and MySQL queries for reliable store performance."
+        "Built Magento websites, custom modules, and multi-site storefronts; optimized checkout and user experience.",
+        "Developed scalable PHP applications and collaborated with backend engineers to improve information architecture."
       ],
-      tags: ["Magento", "PHP", "MySQL", "HTML5", "CSS3"]
+      tags: ["Magento", "PHP", "MySQL", "Multi-Site", "Checkout Optimization"]
     },
     {
-      role: "PHP Web Developer",
-      company: "Rasi Info Tech",
-      period: "Nov 2017 – Sep 2019",
+      role: "Web Developer",
+      company: "Rasi Infotech",
+      period: "Feb 2018 – Sep 2019",
       current: false,
       summary:
-        "Designed and developed responsive web applications, e-commerce portals, and business management tools.",
+        "Built custom web applications, Laravel/Drupal modules, and responsive frontend interfaces backed by relational and NoSQL databases.",
       highlights: [
-        "Built custom web applications and management portals using Core PHP, Laravel, OpenCart, jQuery, and MySQL.",
-        "Handled frontend UI implementation, backend business logic, and relational database design."
+        "Built web applications and custom Laravel/Drupal modules using PHP, MySQL, MongoDB, JavaScript, AJAX, and jQuery.",
+        "Designed relational database tables and implemented responsive interfaces using HTML, CSS, and Git-based workflows."
       ],
-      tags: ["Core PHP", "Laravel", "OpenCart", "jQuery", "MySQL"]
+      tags: ["Laravel", "Drupal", "PHP", "MySQL", "MongoDB", "JavaScript", "AJAX", "jQuery"]
     }
   ],
 
