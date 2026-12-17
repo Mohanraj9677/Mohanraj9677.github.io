@@ -21,350 +21,343 @@
     rel="stylesheet"
   />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
-  <link rel="stylesheet" href="css/style.css?v=4" />
+  <link rel="stylesheet" href="css/style.css?v=5" />
 </head>
 <body>
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
-  <div class="ambient-aurora" aria-hidden="true">
-    <span class="aurora-orb orb-1"></span>
-    <span class="aurora-orb orb-2"></span>
-    <span class="aurora-orb orb-3"></span>
-  </div>
-
   <a class="skip-link" href="#main-content">Skip to content</a>
 
-  <!-- Floating Pill Header / Navigation -->
+  <!-- Top Navigation Bar -->
   <header class="site-header" id="top">
-    <div class="container header-shell">
-      <div class="header-inner">
-        <a href="#top" class="brand" aria-label="Mohanraj S Home">
-          <span class="brand-mark" aria-hidden="true">MS</span>
-          <span class="brand-text">
-            <strong>Mohanraj S</strong>
-            <small>Team Lead &bull; Full Stack</small>
-          </span>
-        </a>
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Mohanraj S Home">
+        <span class="brand-mark" aria-hidden="true">MS</span>
+        <span class="brand-text">
+          <strong>MOHANRAJ S</strong>
+          <small>Development Team Lead &amp; Full Stack Engineer</small>
+        </span>
+      </a>
 
-        <nav class="nav-links" id="primary-nav" aria-label="Primary Navigation">
-          <a href="#about">Overview</a>
-          <a href="#skills">Skills</a>
-          <a href="#experience">Experience</a>
-          <a href="#projects">Projects</a>
-          <a href="#education">Education</a>
-          <a href="#contact">Contact</a>
-        </nav>
+      <nav class="nav-links" id="primary-nav" aria-label="Primary Navigation">
+        <a href="#hero">Home</a>
+        <a href="#about">Focus</a>
+        <a href="#skills">Stack</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Credentials</a>
+        <a href="#contact">Contact</a>
+      </nav>
 
-        <div class="header-actions">
+      <div class="header-actions">
+        <span class="status-pill" title="Available for consulting &amp; leadership opportunities">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>Available for Consulting</span>
+        </span>
+
+        <button
+          type="button"
+          class="btn btn-outline btn-sm print-btn"
+          id="print-resume"
+          title="Download or print portfolio as PDF"
+        >
+          <span>Download Resume</span>
+        </button>
+
+        <!-- Dual Theme Segmented Control -->
+        <div class="theme-switch" role="group" aria-label="Color theme">
           <button
             type="button"
-            class="icon-btn"
-            id="theme-toggle"
-            aria-label="Toggle light or dark theme"
-            title="Toggle theme"
+            class="theme-opt"
+            data-set-theme="light"
+            aria-label="Light mode"
+            title="Light mode"
           >
-            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="12" cy="12" r="4"></circle>
               <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
             </svg>
-            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          </button>
+          <button
+            type="button"
+            class="theme-opt"
+            data-set-theme="dark"
+            aria-label="Dark mode"
+            title="Dark mode"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
             </svg>
           </button>
-
-          <button
-            type="button"
-            class="btn btn-outline btn-sm print-btn"
-            id="print-resume"
-            title="Print or save portfolio as PDF"
-          >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polyline points="6 9 6 2 18 2 18 9"></polyline>
-              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
-              <rect x="6" y="14" width="12" height="8"></rect>
-            </svg>
-            <span>Print CV</span>
-          </button>
-
-          <button
-            type="button"
-            class="icon-btn mobile-menu-btn"
-            id="mobile-menu-toggle"
-            aria-expanded="false"
-            aria-controls="primary-nav"
-            aria-label="Toggle navigation menu"
-          >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <line x1="3" y1="6" x2="21" y2="6"></line>
-              <line x1="3" y1="12" x2="21" y2="12"></line>
-              <line x1="3" y1="18" x2="21" y2="18"></line>
-            </svg>
-          </button>
         </div>
+
+        <button
+          type="button"
+          class="icon-btn mobile-menu-btn"
+          id="mobile-menu-toggle"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+          aria-label="Toggle navigation menu"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
       </div>
     </div>
   </header>
 
   <main id="main-content">
     <!-- Hero Section -->
-    <section class="hero section" aria-labelledby="hero-title">
-      <div class="hero-grid-pattern" aria-hidden="true"></div>
-      <div class="container hero-grid">
-        <div class="hero-content">
-          <div class="availability-badge">
-            <span class="pulse-dot" aria-hidden="true"></span>
-            <span>Development Team Lead @ Tamilzorous Pvt Ltd &bull; Coimbatore, IN</span>
-          </div>
+    <section class="hero section" id="hero" aria-labelledby="hero-title">
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="hero-glow" aria-hidden="true"></div>
 
+      <div class="container hero-layout">
+        <div class="hero-copy">
           <h1 id="hero-title" class="hero-title">
-            Architecting scalable
-            <span class="gradient-shimmer">Enterprise &amp; SaaS</span>
-            systems.
+            Architecting Scalable<br />
+            <span class="hero-accent">Enterprise &amp; SaaS</span><br />
+            Systems.
           </h1>
-          <p class="hero-subtitle">
-            Mohanraj S &mdash; Development Team Lead &amp; Full Stack Engineer
-          </p>
-          <p class="hero-summary">
-            With <strong>9+ years of experience</strong>, I lead technical planning, API &amp; data architecture,
-            and hands-on full stack delivery across <strong>Node.js / NestJS</strong>, <strong>React</strong>,
-            <strong>Python / Django</strong>, <strong>PHP / Laravel</strong>, <strong>PostgreSQL</strong>, and
-            <strong>AWS</strong>.
+          <p class="hero-desc">
+            Development Team Lead &amp; Full Stack Engineer with <strong>9+ years</strong> of experience specializing in
+            multi-tenant SaaS architectures, REST &amp; GraphQL APIs, relational data modeling, and AWS production delivery.
           </p>
 
-          <div class="hero-cta">
-            <a href="#projects" class="btn btn-primary">
-              <span>Explore Work</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-                <polyline points="12 5 19 12 12 19"></polyline>
-              </svg>
+          <div class="hero-actions">
+            <a href="#contact" class="btn btn-primary">
+              <span>Let's Connect</span>
+              <span aria-hidden="true">&rarr;</span>
             </a>
-            <a href="#contact" class="btn btn-secondary">Start a Conversation</a>
-          </div>
-
-          <div class="hero-quick-contact">
-            <button type="button" class="chip-action" data-copy="smohanrajcse94@gmail.com" title="Copy email address">
+            <button type="button" class="btn btn-secondary" id="hero-download-cv">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
-                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
               </svg>
-              <span>smohanrajcse94@gmail.com</span>
+              <span>Download Resume</span>
             </button>
-            <button type="button" class="chip-action" data-copy="+91 9677498497" title="Copy phone number">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
-              </svg>
-              <span>+91 9677498497</span>
-            </button>
+            <a href="#about" class="btn btn-ghost">View Architecture</a>
           </div>
         </div>
 
-        <aside class="hero-card" aria-label="Developer Snapshot">
-          <div class="code-card spotlight">
+        <!-- Overlapping Code + Architecture Telemetry Showcase -->
+        <div class="hero-showcase" aria-label="Architecture and Profile Showcase">
+          <div class="showcase-code-card">
             <div class="code-card-header">
               <span class="dot red"></span>
               <span class="dot yellow"></span>
               <span class="dot green"></span>
               <span class="code-filename">mohanraj.lead.ts</span>
             </div>
-            <pre class="code-body"><code><span class="kw">export const</span> <span class="var">profile</span> = {
+            <pre class="code-body"><code><span class="kw">const</span> <span class="var">leadProfile</span> = {
   <span class="prop">name</span>: <span class="str">"Mohanraj S"</span>,
   <span class="prop">role</span>: <span class="str">"Development Team Lead"</span>,
-  <span class="prop">company</span>: <span class="str">"Tamilzorous Private Limited"</span>,
-  <span class="prop">experience</span>: <span class="str">"9+ Years"</span>,
+  <span class="prop">org</span>: <span class="str">"Tamilzorous Pvt Ltd"</span>,
   <span class="prop">stack</span>: [
-    <span class="str">"Node.js / NestJS"</span>,
-    <span class="str">"React / TypeScript"</span>,
-    <span class="str">"Python / Django"</span>,
-    <span class="str">"PHP / Laravel"</span>,
-    <span class="str">"PostgreSQL / AWS"</span>
+    <span class="str">"NestJS"</span>, <span class="str">"React"</span>,
+    <span class="str">"Django"</span>, <span class="str">"Laravel"</span>,
+    <span class="str">"PostgreSQL"</span>, <span class="str">"AWS"</span>
   ],
-  <span class="prop">focus</span>: <span class="str">"Multi-Tenant SaaS &amp; Enterprise"</span>
+  <span class="prop">tenancy</span>: <span class="str">"Schema-Isolated"</span>,
+  <span class="prop">delivery</span>: <span class="str">"CI/CD + VAPT"</span>
 };</code></pre>
           </div>
 
-          <div class="stats-grid">
-            <div class="stat-item spotlight">
-              <strong>9+</strong>
-              <span>Years Exp.</span>
+          <div class="showcase-telemetry-card">
+            <div class="telemetry-diagram" aria-hidden="true">
+              <svg viewBox="0 0 240 124" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="cloudGrad" x1="60" y1="10" x2="180" y2="70" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.35" />
+                    <stop offset="100%" stop-color="#818cf8" stop-opacity="0.25" />
+                  </linearGradient>
+                </defs>
+                <!-- Cloud -->
+                <path
+                  d="M84 56H158C171.255 56 182 45.255 182 32C182 19.6 172.6 9.4 160.5 8.1C155.8 3.1 149.1 0 141.7 0C129.6 0 119.5 8.4 116.8 19.7C114.6 18.6 112.1 18 109.5 18C99.3 18 91 26.3 91 36.5C91 37.3 91.1 38.1 91.2 38.9C81.8 40.3 74.5 48.4 74.5 58.2"
+                  transform="translate(-8, 12)"
+                  fill="url(#cloudGrad)"
+                  stroke="#38bdf8"
+                  stroke-width="1.5"
+                />
+                <!-- Connectors -->
+                <path d="M120 68V82M120 82H46V92M120 82V92M120 82H194V92" stroke="#64748b" stroke-width="1.4" stroke-dasharray="3 3" />
+                <!-- Nodes -->
+                <rect x="20" y="92" width="52" height="28" rx="6" class="svg-node" stroke="#38bdf8" stroke-width="1.2" />
+                <text x="46" y="110" text-anchor="middle" font-size="9" font-family="monospace" fill="#38bdf8">API</text>
+                <rect x="94" y="92" width="52" height="28" rx="6" class="svg-node" stroke="#818cf8" stroke-width="1.2" />
+                <text x="120" y="110" text-anchor="middle" font-size="9" font-family="monospace" fill="#818cf8">SAAS</text>
+                <rect x="168" y="92" width="52" height="28" rx="6" class="svg-node" stroke="#34d399" stroke-width="1.2" />
+                <text x="194" y="110" text-anchor="middle" font-size="9" font-family="monospace" fill="#34d399">DB</text>
+              </svg>
             </div>
-            <div class="stat-item spotlight">
-              <strong>12+</strong>
-              <span>Projects Shipped</span>
-            </div>
-            <div class="stat-item spotlight">
-              <strong>4</strong>
-              <span>Companies</span>
+
+            <div class="telemetry-label">System Telemetry</div>
+            <div class="telemetry-metrics">
+              <div>
+                <strong>9+ Yrs</strong>
+                <span>Experience</span>
+              </div>
+              <div>
+                <strong>12+</strong>
+                <span>Projects</span>
+              </div>
+              <div>
+                <strong>AWS</strong>
+                <span>Cloud Stack</span>
+              </div>
             </div>
           </div>
-        </aside>
+        </div>
       </div>
 
-      <!-- Infinite Tech Stack Marquee -->
-      <div class="marquee-wrap" aria-label="Core technologies">
-        <div class="marquee-track">
-          <span>TypeScript</span>
-          <span>Node.js</span>
-          <span>NestJS</span>
-          <span>React 18</span>
-          <span>Python</span>
-          <span>Django</span>
-          <span>Laravel</span>
-          <span>PostgreSQL</span>
-          <span>MySQL</span>
-          <span>GraphQL</span>
-          <span>AWS EC2 &amp; RDS</span>
-          <span>Docker</span>
-          <span>Multi-Tenant SaaS</span>
-          <span>TypeORM</span>
-          <span>Vue.js</span>
-          <!-- Duplicate for seamless loop -->
-          <span>TypeScript</span>
-          <span>Node.js</span>
-          <span>NestJS</span>
-          <span>React 18</span>
-          <span>Python</span>
-          <span>Django</span>
-          <span>Laravel</span>
-          <span>PostgreSQL</span>
-          <span>MySQL</span>
-          <span>GraphQL</span>
-          <span>AWS EC2 &amp; RDS</span>
-          <span>Docker</span>
-          <span>Multi-Tenant SaaS</span>
-          <span>TypeORM</span>
-          <span>Vue.js</span>
+      <!-- Core Stack Ribbon -->
+      <div class="container">
+        <div class="stack-ribbon" aria-label="Primary Technologies">
+          <span class="ribbon-title">Core Stack:</span>
+          <div class="ribbon-items">
+            <span class="ribbon-item">Node.js</span>
+            <span class="ribbon-item">NestJS</span>
+            <span class="ribbon-item">React</span>
+            <span class="ribbon-item">Python / Django</span>
+            <span class="ribbon-item">PHP / Laravel</span>
+            <span class="ribbon-item">PostgreSQL</span>
+            <span class="ribbon-item">AWS</span>
+            <span class="ribbon-item">Docker</span>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Bento Overview Section -->
+    <!-- 01 / Capabilities -->
     <section class="section" id="about" aria-labelledby="about-heading">
       <div class="container">
-        <div class="section-header reveal">
-          <span class="section-eyebrow">01 / Overview</span>
+        <div class="section-header">
+          <span class="section-eyebrow">01 / CAPABILITIES</span>
           <h2 id="about-heading" class="section-title">Engineering Leadership &amp; Focus</h2>
-          <p class="section-desc">Bridging business domains, system architecture, and hands-on production delivery.</p>
         </div>
 
-        <div class="bento-grid">
-          <article class="bento-card bento-wide card spotlight reveal">
-            <div class="bento-label">Executive Profile</div>
-            <h3>Turning complex business workflows into resilient software.</h3>
-            <p>
-              I am a Development Team Lead and Full Stack Engineer based in Coimbatore, Tamil Nadu, with
-              <strong>9+ years of hands-on experience</strong> building enterprise platforms, multi-tenant SaaS
-              applications, and scalable web products.
-            </p>
-            <p>
-              Across automotive workshop operations, textile SaaS ERPs, healthcare scheduling, enterprise ticketing,
-              e-commerce, and IoT automation, I own end-to-end technical planning, API &amp; database design, QA/UAT
-              coordination, and security remediation.
-            </p>
-            <div class="tag-list">
-              <span class="tag">Technical Planning</span>
-              <span class="tag">Multi-Tenant Architecture</span>
-              <span class="tag">API &amp; Schema Design</span>
-              <span class="tag">QA / UAT &amp; VAPT</span>
-            </div>
-          </article>
-
-          <article class="bento-card card spotlight reveal">
-            <div class="highlight-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="2" y="3" width="20" height="14" rx="2"></rect>
-                <line x1="8" y1="21" x2="16" y2="21"></line>
-                <line x1="12" y1="17" x2="12" y2="21"></line>
-              </svg>
-            </div>
-            <h3>Full Stack Delivery</h3>
-            <p>Modern frontends in React, Redux, Vite &amp; Vue.js paired with Node.js/NestJS, Django, and Laravel backends.</p>
-          </article>
-
-          <article class="bento-card card spotlight reveal">
-            <div class="highlight-icon accent-violet" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
-                <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
-                <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
-              </svg>
-            </div>
-            <h3>Multi-Tenancy &amp; Auth</h3>
-            <p>Schema-based tenancy, PostgreSQL/MySQL modeling, migrations, RBAC, OTP flows, and Microsoft Entra ID.</p>
-          </article>
-
-          <article class="bento-card card spotlight reveal">
-            <div class="highlight-icon accent-emerald" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path>
-              </svg>
-            </div>
-            <h3>Cloud &amp; Release Ops</h3>
-            <p>AWS (EC2, RDS, S3, Lambda), Docker, Nginx, PM2, CI/CD pipelines, SonarQube, and production support.</p>
-          </article>
-
-          <article class="bento-card bento-compact card spotlight reveal">
-            <div class="bento-label">Base &amp; Languages</div>
-            <div class="bento-meta-row">
-              <div>
-                <strong>Coimbatore, India</strong>
-                <span>Tamil Nadu</span>
-              </div>
-              <div>
-                <strong>Tamil &amp; English</strong>
-                <span>Fluent</span>
+        <div class="cap-bento">
+          <!-- Wide Featured Capabilities Card -->
+          <article class="cap-wide card spotlight">
+            <div class="cap-wide-body">
+              <h3>Turning Complex Requirements into Scalable Software</h3>
+              <p>
+                Based in Coimbatore, India, I lead technical planning, API &amp; relational schema design, and hands-on
+                full stack delivery across automotive workshop operations, multi-tenant textile ERPs, healthcare,
+                enterprise ticketing, and IoT platforms.
+              </p>
+              <div class="cap-contact-chips">
+                <button type="button" class="chip-action" data-copy="smohanrajcse94@gmail.com">
+                  <span>smohanrajcse94@gmail.com</span>
+                </button>
+                <button type="button" class="chip-action" data-copy="+91 9677498497">
+                  <span>+91 9677498497</span>
+                </button>
               </div>
             </div>
+
+            <div class="cap-wide-diagram" aria-hidden="true">
+              <svg viewBox="0 0 220 170" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Isometric Architecture Layers -->
+                <polygon points="110,18 184,52 110,86 36,52" fill="rgba(56,189,248,0.12)" stroke="#38bdf8" stroke-width="1.4" />
+                <polygon points="110,56 184,90 110,124 36,90" fill="rgba(129,140,248,0.12)" stroke="#818cf8" stroke-width="1.4" />
+                <polygon points="110,94 184,128 110,162 36,128" fill="rgba(52,211,153,0.12)" stroke="#34d399" stroke-width="1.4" />
+                <text x="110" y="56" text-anchor="middle" font-size="10" font-family="monospace" fill="#38bdf8">React / Vite UI</text>
+                <text x="110" y="94" text-anchor="middle" font-size="10" font-family="monospace" fill="#818cf8">NestJS / Django APIs</text>
+                <text x="110" y="132" text-anchor="middle" font-size="10" font-family="monospace" fill="#34d399">PostgreSQL / Multi-Tenant</text>
+              </svg>
+            </div>
           </article>
+
+          <!-- Right Stacked Cards -->
+          <div class="cap-side-stack">
+            <article class="cap-side-card card spotlight">
+              <h3>Technical Strategy &amp; Architecture</h3>
+              <ul>
+                <li>API contracts, RBAC, OTP &amp; Microsoft Entra ID flows</li>
+                <li>Schema-based multi-tenancy &amp; database migrations</li>
+              </ul>
+            </article>
+
+            <article class="cap-side-card card spotlight">
+              <h3>Engineering Leadership &amp; Delivery</h3>
+              <ul>
+                <li>Task breakdown &amp; cross-functional team coordination</li>
+                <li>QA/UAT validation, VAPT &amp; AWS release readiness</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+
+        <!-- 4 KPI Metric Cards -->
+        <div class="kpi-row">
+          <div class="kpi-card card spotlight">
+            <strong>9+</strong>
+            <span>Years Exp</span>
+          </div>
+          <div class="kpi-card card spotlight">
+            <strong>12+</strong>
+            <span>Projects Shipped</span>
+          </div>
+          <div class="kpi-card card spotlight">
+            <strong>Lead</strong>
+            <span>Current Role</span>
+          </div>
+          <div class="kpi-card card spotlight">
+            <strong>4</strong>
+            <span>Companies</span>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Skills Section -->
+    <!-- 02 / Technical Stack -->
     <section class="section section-alt" id="skills" aria-labelledby="skills-heading">
       <div class="container">
-        <div class="section-header reveal">
-          <span class="section-eyebrow">02 / Capabilities</span>
+        <div class="section-header">
+          <span class="section-eyebrow">02 / EXPERTISE</span>
           <h2 id="skills-heading" class="section-title">Technical Stack</h2>
-          <p class="section-desc">Languages, frameworks, databases, and cloud engineering tools used in production.</p>
         </div>
 
-        <div class="filter-bar reveal" id="skill-filters" role="tablist" aria-label="Skill categories"></div>
+        <div class="filter-bar" id="skill-filters" role="tablist" aria-label="Skill categories"></div>
         <div class="skills-grid" id="skills-container"></div>
       </div>
     </section>
 
-    <!-- Experience Section -->
+    <!-- 03 / Career -->
     <section class="section" id="experience" aria-labelledby="experience-heading">
       <div class="container">
-        <div class="section-header reveal">
-          <span class="section-eyebrow">03 / Career</span>
+        <div class="section-header">
+          <span class="section-eyebrow">03 / CAREER</span>
           <h2 id="experience-heading" class="section-title">Work Experience</h2>
-          <p class="section-desc">Career progression from web &amp; e-commerce development to leading enterprise SaaS teams.</p>
         </div>
 
-        <div class="timeline" id="experience-container"></div>
+        <div class="career-list" id="experience-container"></div>
       </div>
     </section>
 
-    <!-- Projects Section -->
+    <!-- 04 / Projects -->
     <section class="section section-alt" id="projects" aria-labelledby="projects-heading">
       <div class="container">
-        <div class="section-header reveal">
-          <span class="section-eyebrow">04 / Portfolio</span>
+        <div class="section-header">
+          <span class="section-eyebrow">04 / PROJECTS</span>
           <h2 id="projects-heading" class="section-title">Featured &amp; Additional Projects</h2>
-          <p class="section-desc">Enterprise platforms, multi-tenant ERPs, healthcare, ticketing, e-commerce, and IoT systems.</p>
         </div>
 
-        <div class="filter-bar reveal" id="project-filters" role="tablist" aria-label="Project categories"></div>
+        <div class="filter-bar" id="project-filters" role="tablist" aria-label="Project categories"></div>
         <div class="projects-grid" id="projects-container"></div>
       </div>
     </section>
 
-    <!-- Education & Languages Section -->
+    <!-- 05 / Education & Credentials -->
     <section class="section" id="education" aria-labelledby="education-heading">
       <div class="container">
-        <div class="section-header reveal">
-          <span class="section-eyebrow">05 / Background</span>
+        <div class="section-header">
+          <span class="section-eyebrow">05 / CREDENTIALS</span>
           <h2 id="education-heading" class="section-title">Education &amp; Credentials</h2>
         </div>
 
@@ -372,57 +365,71 @@
       </div>
     </section>
 
-    <!-- Contact Section -->
+    <!-- 06 / Contact -->
     <section class="section section-alt" id="contact" aria-labelledby="contact-heading">
       <div class="container">
-        <div class="section-header reveal">
-          <span class="section-eyebrow">06 / Connect</span>
+        <div class="section-header">
+          <span class="section-eyebrow">06 / CONTACT</span>
           <h2 id="contact-heading" class="section-title">Let's Build Something Impactful</h2>
-          <p class="section-desc">Available for engineering leadership, senior full stack roles, and architecture consulting.</p>
         </div>
 
         <div class="contact-grid">
-          <div class="contact-info card spotlight reveal">
-            <h3>Direct Contact</h3>
+          <div class="contact-info card spotlight">
             <p class="contact-lead">
-              Reach out directly via email or phone, or compose a message using the form.
+              Development Team Lead &amp; Full Stack Engineer specializing in enterprise platforms, multi-tenant SaaS
+              systems, and scalable full stack delivery.
             </p>
 
             <ul class="contact-list">
               <li>
-                <span class="contact-label">Email</span>
-                <div class="contact-value-row">
-                  <a href="mailto:smohanrajcse94@gmail.com">smohanrajcse94@gmail.com</a>
-                  <button type="button" class="copy-mini" data-copy="smohanrajcse94@gmail.com">Copy</button>
+                <span class="contact-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                </span>
+                <div>
+                  <span class="contact-label">Location</span>
+                  <strong>Coimbatore, Tamil Nadu, India</strong>
                 </div>
               </li>
               <li>
-                <span class="contact-label">Phone</span>
-                <div class="contact-value-row">
-                  <a href="tel:+919677498497">+91 9677498497</a>
-                  <button type="button" class="copy-mini" data-copy="+91 9677498497">Copy</button>
+                <span class="contact-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+                </span>
+                <div class="contact-grow">
+                  <span class="contact-label">Email</span>
+                  <div class="contact-value-row">
+                    <a href="mailto:smohanrajcse94@gmail.com">smohanrajcse94@gmail.com</a>
+                    <button type="button" class="copy-mini" data-copy="smohanrajcse94@gmail.com">Copy</button>
+                  </div>
                 </div>
               </li>
               <li>
-                <span class="contact-label">Location</span>
-                <span>Coimbatore, Tamil Nadu, India</span>
-              </li>
-              <li>
-                <span class="contact-label">Languages</span>
-                <span>Tamil, English</span>
+                <span class="contact-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                </span>
+                <div class="contact-grow">
+                  <span class="contact-label">Phone</span>
+                  <div class="contact-value-row">
+                    <a href="tel:+919677498497">+91 9677498497</a>
+                    <button type="button" class="copy-mini" data-copy="+91 9677498497">Copy</button>
+                  </div>
+                </div>
               </li>
             </ul>
+
+            <div class="contact-cta-row">
+              <a href="mailto:smohanrajcse94@gmail.com" class="btn btn-secondary btn-sm">Email Directly</a>
+              <a href="tel:+919677498497" class="btn btn-outline btn-sm">Call Now</a>
+            </div>
           </div>
 
-          <form class="contact-form card spotlight reveal" id="contact-form" novalidate>
-            <h3>Send a Message</h3>
+          <form class="contact-form card spotlight" id="contact-form" novalidate>
             <div class="form-row">
               <div class="form-group">
-                <label for="sender-name">Your Name</label>
+                <label for="sender-name">Name</label>
                 <input type="text" id="sender-name" name="name" placeholder="Jane Doe" required />
               </div>
               <div class="form-group">
-                <label for="sender-email">Your Email</label>
+                <label for="sender-email">Email</label>
                 <input type="email" id="sender-email" name="email" placeholder="jane@company.com" required />
               </div>
             </div>
@@ -435,7 +442,8 @@
               <textarea id="message-body" name="message" rows="4" placeholder="Hi Mohanraj, I'd like to discuss..." required></textarea>
             </div>
             <button type="submit" class="btn btn-primary btn-full">
-              Compose Email
+              <span>Send Message</span>
+              <span aria-hidden="true">&rarr;</span>
             </button>
             <p class="form-note" id="form-feedback" role="status" aria-live="polite"></p>
           </form>
@@ -446,7 +454,7 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>&copy; <span id="current-year"></span> Mohanraj S. Development Team Lead &amp; Full Stack Engineer.</p>
+      <p>&copy; <span id="current-year"></span> Mohanraj S &bull; Development Team Lead &amp; Full Stack Engineer.</p>
       <a href="#top" class="back-to-top">Back to top &uarr;</a>
     </div>
   </footer>
@@ -467,7 +475,7 @@
   <!-- Toast Notification -->
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="js/data.js?v=4"></script>
-  <script src="js/main.js?v=4"></script>
+  <script src="js/data.js?v=5"></script>
+  <script src="js/main.js?v=5"></script>
 </body>
 </html>

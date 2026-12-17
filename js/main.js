@@ -6,10 +6,11 @@
 
   const htmlEl = document.documentElement;
   const scrollProgressEl = document.getElementById("scroll-progress");
-  const themeToggleBtn = document.getElementById("theme-toggle");
+  const themeButtons = document.querySelectorAll("[data-set-theme]");
   const mobileMenuBtn = document.getElementById("mobile-menu-toggle");
   const primaryNav = document.getElementById("primary-nav");
   const printBtn = document.getElementById("print-resume");
+  const heroDownloadBtn = document.getElementById("hero-download-cv");
   const yearEl = document.getElementById("current-year");
   const toastEl = document.getElementById("toast");
 
@@ -31,7 +32,15 @@
   let activeProjectFilter = "all";
   let toastTimer = null;
   let lastFocusedTrigger = null;
-  let revealObserver = null;
+
+  const SKILL_BADGES = {
+    languages: "</>",
+    backend: "API",
+    frontend: "UI",
+    databases: "SQL",
+    cloud: "AWS",
+    engineering: "SYS"
+  };
 
   function escapeHtml(value) {
     return String(value)
@@ -65,53 +74,33 @@
     updateProgress();
   }
 
-  /* Interactive Spotlight Glow on Cards */
+  /* Spotlight Hover Glow */
   function bindSpotlights(root = document) {
     root.querySelectorAll(".spotlight").forEach((el) => {
       if (el.dataset.spotlightBound) return;
       el.dataset.spotlightBound = "1";
       el.addEventListener("pointermove", (e) => {
         const rect = el.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        el.style.setProperty("--mx", `${x}px`);
-        el.style.setProperty("--my", `${y}px`);
+        el.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+        el.style.setProperty("--my", `${e.clientY - rect.top}px`);
       });
     });
   }
 
-  /* Scroll Reveal Observer */
-  function observeReveals(root = document) {
-    const items = root.querySelectorAll(".reveal");
-    if (!items.length) return;
-
-    if (!("IntersectionObserver" in window)) {
-      items.forEach((el) => el.classList.add("is-visible"));
-      return;
-    }
-
-    if (!revealObserver) {
-      revealObserver = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("is-visible");
-              revealObserver.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.08, rootMargin: "0px 0px -30px 0px" }
-      );
-    }
-
-    items.forEach((el) => {
-      if (!el.classList.contains("is-visible")) {
-        revealObserver.observe(el);
-      }
+  /* Dual Theme Switcher */
+  function applyTheme(theme) {
+    const resolved = theme === "light" ? "light" : "dark";
+    htmlEl.setAttribute("data-theme", resolved);
+    themeButtons.forEach((btn) => {
+      btn.setAttribute("aria-pressed", String(btn.getAttribute("data-set-theme") === resolved));
     });
+    try {
+      localStorage.setItem("portfolio-theme", resolved);
+    } catch (_) {
+      // Ignore storage errors
+    }
   }
 
-  /* Theme Initialization & Toggle */
   function initTheme() {
     let savedTheme = null;
     try {
@@ -121,28 +110,22 @@
     }
 
     if (savedTheme === "light" || savedTheme === "dark") {
-      htmlEl.setAttribute("data-theme", savedTheme);
+      applyTheme(savedTheme);
     } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) {
-      htmlEl.setAttribute("data-theme", "light");
+      applyTheme("light");
     } else {
-      htmlEl.setAttribute("data-theme", "dark");
+      applyTheme("dark");
     }
 
-    if (themeToggleBtn) {
-      themeToggleBtn.addEventListener("click", () => {
-        const current = htmlEl.getAttribute("data-theme") === "light" ? "light" : "dark";
-        const next = current === "light" ? "dark" : "light";
-        htmlEl.setAttribute("data-theme", next);
-        try {
-          localStorage.setItem("portfolio-theme", next);
-        } catch (_) {
-          // Ignore storage restrictions
-        }
+    themeButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const chosen = btn.getAttribute("data-set-theme");
+        applyTheme(chosen);
       });
-    }
+    });
   }
 
-  /* Navigation & Active Section Highlight */
+  /* Navigation & Resume Print */
   function initNavigation() {
     if (mobileMenuBtn && primaryNav) {
       mobileMenuBtn.addEventListener("click", () => {
@@ -158,9 +141,8 @@
       });
     }
 
-    if (printBtn) {
-      printBtn.addEventListener("click", () => window.print());
-    }
+    if (printBtn) printBtn.addEventListener("click", () => window.print());
+    if (heroDownloadBtn) heroDownloadBtn.addEventListener("click", () => window.print());
 
     const sections = document.querySelectorAll("main section[id]");
     const navLinks = primaryNav ? Array.from(primaryNav.querySelectorAll("a")) : [];
@@ -182,11 +164,11 @@
     }
   }
 
-  /* Skills Rendering & Filtering */
+  /* 02 / Technical Stack */
   function renderSkillFilters() {
     if (!skillFiltersEl) return;
     const filters = [
-      { id: "all", label: "All Categories" },
+      { id: "all", label: "All" },
       ...data.skillCategories.map((c) => ({ id: c.id, label: c.label }))
     ];
 
@@ -224,9 +206,12 @@
     skillsContainerEl.innerHTML = categories
       .map(
         (cat) => `
-        <article class="skill-card card spotlight reveal">
+        <article class="skill-card card spotlight">
           <h3 class="skill-card-title">
-            <span>${escapeHtml(cat.label)}</span>
+            <span class="skill-title-left">
+              <span class="skill-icon">${escapeHtml(SKILL_BADGES[cat.id] || "•")}</span>
+              <span>${escapeHtml(cat.label)}</span>
+            </span>
             <span class="skill-count">${cat.items.length}</span>
           </h3>
           <div class="tag-list">
@@ -237,29 +222,29 @@
       .join("");
 
     bindSpotlights(skillsContainerEl);
-    observeReveals(skillsContainerEl);
   }
 
-  /* Experience Rendering */
+  /* 03 / Career */
   function renderExperience() {
     if (!experienceContainerEl) return;
     experienceContainerEl.innerHTML = data.experience
       .map(
         (exp) => `
-        <article class="timeline-item card spotlight reveal ${exp.current ? "current" : ""}">
-          <span class="timeline-dot" aria-hidden="true"></span>
-          <div class="timeline-top">
-            <div>
-              <h3 class="timeline-role">${escapeHtml(exp.role)}</h3>
-              <p class="timeline-company">${escapeHtml(exp.company)}</p>
+        <article class="career-item card spotlight ${exp.current ? "current" : ""}">
+          <div class="career-top">
+            <div class="career-heading">
+              <span class="career-dot" aria-hidden="true"></span>
+              <div>
+                <h3 class="career-role">${escapeHtml(exp.role)}</h3>
+                <p class="career-company">${escapeHtml(exp.company)}</p>
+              </div>
             </div>
-            <span class="timeline-period">${escapeHtml(exp.period)}</span>
+            <span class="career-period">${escapeHtml(exp.period)}</span>
           </div>
-          <p class="timeline-summary">${escapeHtml(exp.summary)}</p>
-          <ul class="timeline-bullets">
+          <ul class="career-bullets">
             ${exp.highlights.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}
           </ul>
-          <div class="tag-list">
+          <div class="tag-list career-tags">
             ${exp.tags.map((tag) => `<span class="tag">${escapeHtml(tag)}</span>`).join("")}
           </div>
         </article>`
@@ -267,10 +252,64 @@
       .join("");
 
     bindSpotlights(experienceContainerEl);
-    observeReveals(experienceContainerEl);
   }
 
-  /* Projects Rendering, Filtering & Modal */
+  /* Miniature UI / Architecture Previews for Project Cards */
+  function getProjectPreviewSvg(project, index) {
+    const variant = index % 3;
+    if (variant === 0) {
+      // Analytics / Dashboard UI wireframe
+      return `
+        <svg viewBox="0 0 260 104" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="6" y="6" width="248" height="92" rx="8" stroke="rgba(148,163,184,0.22)" />
+          <rect x="16" y="16" width="44" height="72" rx="4" fill="rgba(56,189,248,0.08)" />
+          <rect x="22" y="24" width="32" height="5" rx="2" fill="#38bdf8" opacity="0.6" />
+          <rect x="22" y="35" width="26" height="4" rx="2" fill="rgba(148,163,184,0.35)" />
+          <rect x="22" y="44" width="30" height="4" rx="2" fill="rgba(148,163,184,0.25)" />
+          <rect x="70" y="16" width="84" height="34" rx="5" fill="rgba(59,130,246,0.1)" stroke="rgba(59,130,246,0.25)" />
+          <path d="M78 40 L94 30 L110 35 L126 23 L146 28" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" />
+          <rect x="162" y="16" width="82" height="34" rx="5" fill="rgba(16,185,129,0.08)" stroke="rgba(16,185,129,0.25)" />
+          <rect x="172" y="25" width="24" height="16" rx="3" fill="#10b981" opacity="0.45" />
+          <rect x="202" y="27" width="32" height="5" rx="2" fill="rgba(148,163,184,0.4)" />
+          <rect x="202" y="35" width="22" height="4" rx="2" fill="rgba(148,163,184,0.25)" />
+          <rect x="70" y="58" width="174" height="30" rx="5" fill="rgba(148,163,184,0.06)" />
+          <rect x="80" y="67" width="50" height="4" rx="2" fill="rgba(148,163,184,0.35)" />
+          <rect x="80" y="76" width="140" height="4" rx="2" fill="rgba(148,163,184,0.2)" />
+        </svg>
+      `;
+    }
+    if (variant === 1) {
+      // Multi-tenant / SaaS Table + Metrics wireframe
+      return `
+        <svg viewBox="0 0 260 104" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="6" y="6" width="248" height="92" rx="8" stroke="rgba(148,163,184,0.22)" />
+          <rect x="16" y="16" width="70" height="24" rx="4" fill="rgba(129,140,248,0.12)" stroke="rgba(129,140,248,0.3)" />
+          <rect x="94" y="16" width="70" height="24" rx="4" fill="rgba(56,189,248,0.1)" stroke="rgba(56,189,248,0.25)" />
+          <rect x="172" y="16" width="72" height="24" rx="4" fill="rgba(16,185,129,0.1)" stroke="rgba(16,185,129,0.25)" />
+          <rect x="16" y="48" width="228" height="40" rx="5" fill="rgba(148,163,184,0.06)" />
+          <rect x="26" y="58" width="60" height="5" rx="2" fill="#818cf8" opacity="0.6" />
+          <rect x="100" y="58" width="48" height="5" rx="2" fill="rgba(148,163,184,0.35)" />
+          <rect x="176" y="58" width="54" height="5" rx="2" fill="#34d399" opacity="0.55" />
+          <rect x="26" y="72" width="190" height="4" rx="2" fill="rgba(148,163,184,0.22)" />
+        </svg>
+      `;
+    }
+    // Architecture Flow Nodes wireframe
+    return `
+      <svg viewBox="0 0 260 104" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="6" y="6" width="248" height="92" rx="8" stroke="rgba(148,163,184,0.22)" />
+        <rect x="20" y="34" width="56" height="36" rx="6" fill="rgba(56,189,248,0.12)" stroke="#38bdf8" stroke-width="1.2" />
+        <rect x="102" y="34" width="56" height="36" rx="6" fill="rgba(129,140,248,0.12)" stroke="#818cf8" stroke-width="1.2" />
+        <rect x="184" y="20" width="56" height="26" rx="5" fill="rgba(16,185,129,0.12)" stroke="#10b981" stroke-width="1.2" />
+        <rect x="184" y="58" width="56" height="26" rx="5" fill="rgba(59,130,246,0.12)" stroke="#3b82f6" stroke-width="1.2" />
+        <path d="M76 52 H102 M158 52 L184 33 M158 52 L184 71" stroke="#64748b" stroke-width="1.4" stroke-dasharray="3 2" />
+        <circle cx="48" cy="52" r="5" fill="#38bdf8" opacity="0.7" />
+        <circle cx="130" cy="52" r="5" fill="#818cf8" opacity="0.7" />
+      </svg>
+    `;
+  }
+
+  /* 04 / Projects */
   function renderProjectFilters() {
     if (!projectFiltersEl) return;
     const counts = {
@@ -281,7 +320,7 @@
     };
 
     const filters = [
-      { id: "all", label: `All Projects (${counts.all})` },
+      { id: "all", label: `All (${counts.all})` },
       { id: "enterprise", label: `Enterprise (${counts.enterprise})` },
       { id: "fullstack", label: `Full Stack (${counts.fullstack})` },
       { id: "backend", label: `Backend & IoT (${counts.backend})` }
@@ -320,23 +359,23 @@
 
     projectsContainerEl.innerHTML = list
       .map(
-        (proj) => `
-        <article class="project-card card spotlight reveal ${proj.featured ? "is-featured" : ""}">
+        (proj, idx) => `
+        <article class="project-card card spotlight">
+          <div class="project-preview">
+            ${getProjectPreviewSvg(proj, idx)}
+          </div>
           <div>
-            <div class="project-top">
+            <div class="project-title-row">
+              <h3 class="project-title">${escapeHtml(proj.title)}</h3>
               <span class="project-badge">${escapeHtml(proj.categoryLabel)}</span>
-              ${proj.featured ? '<span class="project-featured">Selected</span>' : ""}
             </div>
-            <h3 class="project-title">${escapeHtml(proj.title)}</h3>
-            <p class="project-subtitle">${escapeHtml(proj.subtitle)}</p>
+            <p class="project-stack-line">${escapeHtml(proj.stack.slice(0, 4).join(" • "))}</p>
             <p class="project-desc">${escapeHtml(proj.shortDescription)}</p>
           </div>
           <div class="project-footer">
-            <div class="tag-list">
-              ${proj.stack.slice(0, 4).map((tech) => `<span class="tag">${escapeHtml(tech)}</span>`).join("")}
-            </div>
+            <span class="project-role-label">${escapeHtml(proj.subtitle)}</span>
             <button type="button" class="project-action" data-project-id="${escapeHtml(proj.id)}">
-              View Case Details &rarr;
+              Details &rarr;
             </button>
           </div>
         </article>`
@@ -352,7 +391,6 @@
     });
 
     bindSpotlights(projectsContainerEl);
-    observeReveals(projectsContainerEl);
   }
 
   function openProjectModal(project, triggerEl) {
@@ -396,9 +434,7 @@
   }
 
   function initModal() {
-    if (modalCloseBtn) {
-      modalCloseBtn.addEventListener("click", closeProjectModal);
-    }
+    if (modalCloseBtn) modalCloseBtn.addEventListener("click", closeProjectModal);
     if (modalEl) {
       modalEl.addEventListener("click", (e) => {
         if (e.target === modalEl) closeProjectModal();
@@ -409,23 +445,39 @@
     });
   }
 
-  /* Education Rendering */
+  /* 05 / Education & Credentials (4 Balanced Columns) */
   function renderEducation() {
     if (!educationContainerEl) return;
-    educationContainerEl.innerHTML = data.education
+    const cards = [
+      ...data.education.map((edu, idx) => ({
+        badge: idx === 0 ? "B.E." : idx === 1 ? "HSC" : "SSLC",
+        title: edu.degree,
+        subtitle: edu.institution,
+        meta: `${edu.period} • ${edu.score}`,
+        primary: edu.primary
+      })),
+      {
+        badge: "LANG",
+        title: "Languages & Base",
+        subtitle: "Tamil & English (Fluent)",
+        meta: "Coimbatore, Tamil Nadu, IN",
+        primary: false
+      }
+    ];
+
+    educationContainerEl.innerHTML = cards
       .map(
-        (edu) => `
-        <article class="edu-card card spotlight reveal ${edu.primary ? "primary" : ""}">
-          <span class="edu-period">${escapeHtml(edu.period)}</span>
-          <h3 class="edu-degree">${escapeHtml(edu.degree)}</h3>
-          <p class="edu-institution">${escapeHtml(edu.institution)}</p>
-          <span class="edu-score">Score: ${escapeHtml(edu.score)}</span>
+        (c) => `
+        <article class="edu-card card spotlight ${c.primary ? "primary" : ""}">
+          <span class="edu-icon">${escapeHtml(c.badge)}</span>
+          <h3 class="edu-degree">${escapeHtml(c.title)}</h3>
+          <p class="edu-institution">${escapeHtml(c.subtitle)}</p>
+          <span class="edu-meta">${escapeHtml(c.meta)}</span>
         </article>`
       )
       .join("");
 
     bindSpotlights(educationContainerEl);
-    observeReveals(educationContainerEl);
   }
 
   /* Copy Buttons */
@@ -489,5 +541,4 @@
   initCopyActions();
   initContactForm();
   bindSpotlights(document);
-  observeReveals(document);
 })();
