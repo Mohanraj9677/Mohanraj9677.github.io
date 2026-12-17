@@ -92,7 +92,7 @@ window.PORTFOLIO_DATA = {
     },
     {
       role: "Senior Software Developer",
-      company: "Cloudvalley Technologies",
+      company: "Cloudvalley Technologies LLP",
       period: "Aug 2022 – Aug 2024",
       current: false,
       summary:
