@@ -5,6 +5,7 @@
   if (!data) return;
 
   const htmlEl = document.documentElement;
+  const scrollProgressEl = document.getElementById("scroll-progress");
   const themeToggleBtn = document.getElementById("theme-toggle");
   const mobileMenuBtn = document.getElementById("mobile-menu-toggle");
   const primaryNav = document.getElementById("primary-nav");
@@ -30,6 +31,7 @@
   let activeProjectFilter = "all";
   let toastTimer = null;
   let lastFocusedTrigger = null;
+  let revealObserver = null;
 
   function escapeHtml(value) {
     return String(value)
@@ -48,6 +50,65 @@
     toastTimer = setTimeout(() => {
       toastEl.hidden = true;
     }, 2400);
+  }
+
+  /* Scroll Progress Bar */
+  function initScrollProgress() {
+    if (!scrollProgressEl) return;
+    const updateProgress = () => {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+      scrollProgressEl.style.width = `${pct.toFixed(1)}%`;
+    };
+    window.addEventListener("scroll", updateProgress, { passive: true });
+    updateProgress();
+  }
+
+  /* Interactive Spotlight Glow on Cards */
+  function bindSpotlights(root = document) {
+    root.querySelectorAll(".spotlight").forEach((el) => {
+      if (el.dataset.spotlightBound) return;
+      el.dataset.spotlightBound = "1";
+      el.addEventListener("pointermove", (e) => {
+        const rect = el.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        el.style.setProperty("--mx", `${x}px`);
+        el.style.setProperty("--my", `${y}px`);
+      });
+    });
+  }
+
+  /* Scroll Reveal Observer */
+  function observeReveals(root = document) {
+    const items = root.querySelectorAll(".reveal");
+    if (!items.length) return;
+
+    if (!("IntersectionObserver" in window)) {
+      items.forEach((el) => el.classList.add("is-visible"));
+      return;
+    }
+
+    if (!revealObserver) {
+      revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.08, rootMargin: "0px 0px -30px 0px" }
+      );
+    }
+
+    items.forEach((el) => {
+      if (!el.classList.contains("is-visible")) {
+        revealObserver.observe(el);
+      }
+    });
   }
 
   /* Theme Initialization & Toggle */
@@ -81,7 +142,7 @@
     }
   }
 
-  /* Mobile Menu */
+  /* Navigation & Active Section Highlight */
   function initNavigation() {
     if (mobileMenuBtn && primaryNav) {
       mobileMenuBtn.addEventListener("click", () => {
@@ -101,7 +162,6 @@
       printBtn.addEventListener("click", () => window.print());
     }
 
-    // Active section highlight
     const sections = document.querySelectorAll("main section[id]");
     const navLinks = primaryNav ? Array.from(primaryNav.querySelectorAll("a")) : [];
     if ("IntersectionObserver" in window && sections.length && navLinks.length) {
@@ -164,7 +224,7 @@
     skillsContainerEl.innerHTML = categories
       .map(
         (cat) => `
-        <article class="skill-card card">
+        <article class="skill-card card spotlight reveal">
           <h3 class="skill-card-title">
             <span>${escapeHtml(cat.label)}</span>
             <span class="skill-count">${cat.items.length}</span>
@@ -175,6 +235,9 @@
         </article>`
       )
       .join("");
+
+    bindSpotlights(skillsContainerEl);
+    observeReveals(skillsContainerEl);
   }
 
   /* Experience Rendering */
@@ -183,7 +246,7 @@
     experienceContainerEl.innerHTML = data.experience
       .map(
         (exp) => `
-        <article class="timeline-item card ${exp.current ? "current" : ""}">
+        <article class="timeline-item card spotlight reveal ${exp.current ? "current" : ""}">
           <span class="timeline-dot" aria-hidden="true"></span>
           <div class="timeline-top">
             <div>
@@ -202,6 +265,9 @@
         </article>`
       )
       .join("");
+
+    bindSpotlights(experienceContainerEl);
+    observeReveals(experienceContainerEl);
   }
 
   /* Projects Rendering, Filtering & Modal */
@@ -255,11 +321,11 @@
     projectsContainerEl.innerHTML = list
       .map(
         (proj) => `
-        <article class="project-card card">
+        <article class="project-card card spotlight reveal ${proj.featured ? "is-featured" : ""}">
           <div>
             <div class="project-top">
               <span class="project-badge">${escapeHtml(proj.categoryLabel)}</span>
-              ${proj.featured ? '<span class="project-featured">Selected Project</span>' : ""}
+              ${proj.featured ? '<span class="project-featured">Selected</span>' : ""}
             </div>
             <h3 class="project-title">${escapeHtml(proj.title)}</h3>
             <p class="project-subtitle">${escapeHtml(proj.subtitle)}</p>
@@ -270,7 +336,7 @@
               ${proj.stack.slice(0, 4).map((tech) => `<span class="tag">${escapeHtml(tech)}</span>`).join("")}
             </div>
             <button type="button" class="project-action" data-project-id="${escapeHtml(proj.id)}">
-              View Details &rarr;
+              View Case Details &rarr;
             </button>
           </div>
         </article>`
@@ -284,6 +350,9 @@
         if (project) openProjectModal(project, btn);
       });
     });
+
+    bindSpotlights(projectsContainerEl);
+    observeReveals(projectsContainerEl);
   }
 
   function openProjectModal(project, triggerEl) {
@@ -346,7 +415,7 @@
     educationContainerEl.innerHTML = data.education
       .map(
         (edu) => `
-        <article class="edu-card card ${edu.primary ? "primary" : ""}">
+        <article class="edu-card card spotlight reveal ${edu.primary ? "primary" : ""}">
           <span class="edu-period">${escapeHtml(edu.period)}</span>
           <h3 class="edu-degree">${escapeHtml(edu.degree)}</h3>
           <p class="edu-institution">${escapeHtml(edu.institution)}</p>
@@ -354,6 +423,9 @@
         </article>`
       )
       .join("");
+
+    bindSpotlights(educationContainerEl);
+    observeReveals(educationContainerEl);
   }
 
   /* Copy Buttons */
@@ -405,6 +477,7 @@
   }
 
   initTheme();
+  initScrollProgress();
   initNavigation();
   renderSkillFilters();
   renderSkills();
@@ -415,4 +488,6 @@
   initModal();
   initCopyActions();
   initContactForm();
+  bindSpotlights(document);
+  observeReveals(document);
 })();
