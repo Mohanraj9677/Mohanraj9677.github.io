@@ -254,149 +254,114 @@
     bindSpotlights(experienceContainerEl);
   }
 
-  /* Unique Domain Vector Illustrations for Each Project */
-  const PROJECT_SVGS = {
-    "paddock-one": `
-      <svg viewBox="0 0 260 116" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <rect x="18" y="14" width="134" height="88" rx="10" fill="rgba(56,189,248,0.08)" stroke="#38bdf8" stroke-width="1.4" />
-        <rect x="30" y="26" width="54" height="7" rx="3" fill="#38bdf8" opacity="0.7" />
-        <path d="M36 74 H134 L126 56 C123 50 118 47 111 47 H67 C60 47 54 50 51 56 L42 74" stroke="#f59e0b" stroke-width="2" stroke-linejoin="round" fill="rgba(245,158,11,0.12)" />
-        <circle cx="62" cy="76" r="9" fill="#0f172a" stroke="#f59e0b" stroke-width="2" />
-        <circle cx="114" cy="76" r="9" fill="#0f172a" stroke="#f59e0b" stroke-width="2" />
-        <rect x="166" y="20" width="76" height="76" rx="10" fill="rgba(16,185,129,0.08)" stroke="#10b981" stroke-width="1.4" />
-        <path d="M180 38 H228 M180 50 H218 M180 62 H224" stroke="rgba(148,163,184,0.55)" stroke-width="2.2" stroke-linecap="round" />
-        <rect x="180" y="72" width="48" height="12" rx="6" fill="#10b981" opacity="0.55" />
-        <path d="M152 58 H166" stroke="#64748b" stroke-width="1.6" stroke-dasharray="3 2" />
-      </svg>`,
-    "smart-ticketing": `
-      <svg viewBox="0 0 260 116" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <rect x="20" y="20" width="128" height="76" rx="10" fill="rgba(245,158,11,0.08)" stroke="#f59e0b" stroke-width="1.4" />
-        <path d="M20 42 H148" stroke="rgba(245,158,11,0.28)" stroke-width="1.2" />
-        <circle cx="34" cy="31" r="4" fill="#f59e0b" />
-        <rect x="44" y="28" width="52" height="6" rx="3" fill="rgba(148,163,184,0.5)" />
-        <rect x="32" y="54" width="104" height="8" rx="3" fill="rgba(56,189,248,0.28)" />
-        <rect x="32" y="68" width="76" height="6" rx="3" fill="rgba(148,163,184,0.35)" />
-        <rect x="32" y="80" width="44" height="6" rx="3" fill="#10b981" opacity="0.6" />
-        <circle cx="204" cy="58" r="32" fill="rgba(56,189,248,0.08)" stroke="rgba(56,189,248,0.28)" stroke-width="1.4" />
-        <path d="M204 26 A32 32 0 1 1 174 70" stroke="#38bdf8" stroke-width="3" stroke-linecap="round" />
-        <path d="M204 42 V58 L215 64" stroke="#f59e0b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
-        <path d="M148 58 H172" stroke="#64748b" stroke-width="1.5" stroke-dasharray="3 2" />
-      </svg>`,
-    "nool360": `
-      <svg viewBox="0 0 260 116" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <rect x="20" y="16" width="84" height="84" rx="10" fill="rgba(245,158,11,0.08)" stroke="#f59e0b" stroke-width="1.4" />
-        <path d="M36 32 V84 M54 32 V84 M72 32 V84 M90 32 V84" stroke="#f59e0b" stroke-width="2" opacity="0.55" />
-        <path d="M30 42 H94 M30 58 H94 M30 74 H94" stroke="#38bdf8" stroke-width="2" opacity="0.7" />
-        <rect x="128" y="16" width="112" height="24" rx="6" fill="rgba(56,189,248,0.1)" stroke="#38bdf8" stroke-width="1.3" />
-        <rect x="128" y="46" width="112" height="24" rx="6" fill="rgba(16,185,129,0.1)" stroke="#10b981" stroke-width="1.3" />
-        <rect x="128" y="76" width="112" height="24" rx="6" fill="rgba(245,158,11,0.1)" stroke="#f59e0b" stroke-width="1.3" />
-        <circle cx="144" cy="28" r="4" fill="#38bdf8" />
-        <circle cx="144" cy="58" r="4" fill="#10b981" />
-        <circle cx="144" cy="88" r="4" fill="#f59e0b" />
-        <rect x="156" y="25" width="66" height="6" rx="3" fill="rgba(148,163,184,0.45)" />
-        <rect x="156" y="55" width="54" height="6" rx="3" fill="rgba(148,163,184,0.45)" />
-        <rect x="156" y="85" width="70" height="6" rx="3" fill="rgba(148,163,184,0.45)" />
-        <path d="M104 58 H128" stroke="#64748b" stroke-width="1.5" stroke-dasharray="3 2" />
-      </svg>`,
-    "telthcare": `
-      <svg viewBox="0 0 260 116" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <rect x="20" y="18" width="96" height="80" rx="12" fill="rgba(16,185,129,0.09)" stroke="#10b981" stroke-width="1.4" />
-        <path d="M68 36 V78 M47 57 H89" stroke="#10b981" stroke-width="6" stroke-linecap="round" opacity="0.8" />
-        <rect x="134" y="18" width="106" height="80" rx="10" fill="rgba(56,189,248,0.08)" stroke="#38bdf8" stroke-width="1.4" />
-        <path d="M144 52 H160 L168 36 L178 68 L188 46 L196 52 H228" stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
-        <rect x="146" y="76" width="38" height="8" rx="4" fill="#38bdf8" opacity="0.55" />
-        <rect x="190" y="76" width="38" height="8" rx="4" fill="#10b981" opacity="0.55" />
-        <path d="M116 58 H134" stroke="#64748b" stroke-width="1.5" stroke-dasharray="3 2" />
-      </svg>`,
-    "textile-management": `
-      <svg viewBox="0 0 260 116" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <rect x="18" y="24" width="58" height="68" rx="8" fill="rgba(245,158,11,0.09)" stroke="#f59e0b" stroke-width="1.4" />
-        <ellipse cx="47" cy="40" rx="18" ry="6" fill="rgba(245,158,11,0.28)" stroke="#f59e0b" stroke-width="1.3" />
-        <path d="M29 40 V74 C29 77 37 80 47 80 C57 80 65 77 65 74 V40" stroke="#f59e0b" stroke-width="1.3" />
-        <rect x="100" y="24" width="60" height="68" rx="8" fill="rgba(56,189,248,0.09)" stroke="#38bdf8" stroke-width="1.4" />
-        <path d="M114 58 L124 68 L146 46" stroke="#38bdf8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
-        <rect x="184" y="24" width="58" height="68" rx="8" fill="rgba(16,185,129,0.09)" stroke="#10b981" stroke-width="1.4" />
-        <rect x="195" y="64" width="9" height="16" rx="2" fill="#10b981" opacity="0.6" />
-        <rect x="208" y="52" width="9" height="28" rx="2" fill="#10b981" opacity="0.8" />
-        <rect x="221" y="40" width="9" height="40" rx="2" fill="#38bdf8" opacity="0.75" />
-        <path d="M76 58 H100 M160 58 H184" stroke="#64748b" stroke-width="1.6" stroke-dasharray="3 2" />
-      </svg>`,
-    "msme": `
-      <svg viewBox="0 0 260 116" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <rect x="22" y="16" width="216" height="84" rx="10" fill="rgba(56,189,248,0.06)" stroke="rgba(148,163,184,0.28)" stroke-width="1.3" />
-        <rect x="38" y="64" width="18" height="24" rx="4" fill="#f59e0b" opacity="0.6" />
-        <rect x="64" y="52" width="18" height="36" rx="4" fill="#f59e0b" opacity="0.85" />
-        <rect x="90" y="38" width="18" height="50" rx="4" fill="#38bdf8" opacity="0.8" />
-        <rect x="116" y="28" width="18" height="60" rx="4" fill="#10b981" opacity="0.85" />
-        <path d="M188 30 L216 40 V58 C216 74 203 84 188 89 C173 84 160 74 160 58 V40 L188 30 Z" fill="rgba(16,185,129,0.12)" stroke="#10b981" stroke-width="1.6" />
-        <path d="M177 58 L185 66 L200 49" stroke="#10b981" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
-      </svg>`,
-    "broadcasting": `
-      <svg viewBox="0 0 260 116" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <rect x="22" y="18" width="144" height="80" rx="10" fill="rgba(245,158,11,0.08)" stroke="#f59e0b" stroke-width="1.4" />
-        <circle cx="94" cy="58" r="20" fill="rgba(245,158,11,0.18)" stroke="#f59e0b" stroke-width="1.5" />
-        <polygon points="88,48 106,58 88,68" fill="#f59e0b" />
-        <circle cx="40" cy="32" r="4" fill="#ef4444" />
-        <rect x="50" y="29" width="24" height="6" rx="3" fill="rgba(239,68,68,0.45)" />
-        <path d="M184 44 C194 50 194 66 184 72 M198 34 C214 46 214 70 198 82 M212 24 C234 42 234 74 212 92" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" />
-      </svg>`,
+  /* Human-Centered Illustrations for Each Project */
+  const PROJECT_IMAGE_ALT = {
+    "paddock-one": "Service advisor holding a tablet beside a car in a bright workshop",
+    "smart-ticketing": "Support specialist resolving a ticket card at a desk",
+    "nool360": "Textile operations manager with tablet beside yarn cones and loom",
+    "telthcare": "Doctor discussing an appointment calendar tablet with a patient",
+    "textile-management": "Supply-chain teammates inspecting fabric rolls with a tablet",
+    "msme": "Business founders collaborating over a laptop with growth charts",
+    "broadcasting": "Creator smiling at a studio desk with microphone and camera",
+    "digital-factory": "Factory team lead coordinating with floor engineers",
+    "jewellery-management": "Boutique jeweller presenting a necklace beside a billing tablet",
+    "speed24-agency": "Online store owner packing an order beside a laptop"
+  };
+
+  const PROJECT_FALLBACK_SVGS = {
     "homezy": `
-      <svg viewBox="0 0 260 116" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <path d="M30 56 L72 22 L114 56 V94 H30 V56 Z" fill="rgba(245,158,11,0.1)" stroke="#f59e0b" stroke-width="1.6" stroke-linejoin="round" />
-        <rect x="61" y="64" width="22" height="30" rx="3" fill="rgba(56,189,248,0.22)" stroke="#38bdf8" stroke-width="1.3" />
-        <rect x="134" y="22" width="104" height="72" rx="10" fill="rgba(16,185,129,0.08)" stroke="#10b981" stroke-width="1.4" />
-        <path d="M148 40 L153 45 L162 36 M148 58 L153 63 L162 54 M148 76 L153 81 L162 72" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-        <rect x="170" y="38" width="54" height="6" rx="3" fill="rgba(148,163,184,0.45)" />
-        <rect x="170" y="56" width="42" height="6" rx="3" fill="rgba(148,163,184,0.45)" />
-        <rect x="170" y="74" width="50" height="6" rx="3" fill="rgba(148,163,184,0.45)" />
+      <svg viewBox="0 0 320 180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="hzBg" x1="0" y1="0" x2="320" y2="180" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#f6eadb"/>
+            <stop offset="100%" stop-color="#e9dfd0"/>
+          </linearGradient>
+          <linearGradient id="hzShirt1" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#f59e0b"/>
+            <stop offset="100%" stop-color="#d97706"/>
+          </linearGradient>
+          <linearGradient id="hzShirt2" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#14b8a6"/>
+            <stop offset="100%" stop-color="#0d9488"/>
+          </linearGradient>
+        </defs>
+        <rect width="320" height="180" fill="url(#hzBg)"/>
+        <rect x="20" y="18" width="90" height="90" rx="45" fill="#fff7ed" opacity="0.7"/>
+        <rect x="18" y="126" width="284" height="54" rx="14" fill="#d6c5b3"/>
+        <rect x="44" y="108" width="232" height="36" rx="12" fill="#e5d5c3"/>
+        <!-- Person 1 -->
+        <circle cx="108" cy="76" r="18" fill="#d99b78"/>
+        <path d="M90 74 C90 58 126 58 126 74 C122 66 94 66 90 74 Z" fill="#3f2e26"/>
+        <circle cx="102" cy="77" r="2" fill="#292524"/>
+        <circle cx="114" cy="77" r="2" fill="#292524"/>
+        <path d="M103 84 Q108 88 113 84" stroke="#7c2d12" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M84 128 C84 102 132 102 132 128 Z" fill="url(#hzShirt1)"/>
+        <!-- Person 2 -->
+        <circle cx="176" cy="79" r="17" fill="#e2a885"/>
+        <path d="M158 80 C158 58 196 58 196 82 C192 68 164 68 158 80 Z" fill="#29201b"/>
+        <circle cx="170" cy="80" r="2" fill="#292524"/>
+        <circle cx="182" cy="80" r="2" fill="#292524"/>
+        <path d="M171 87 Q176 91 181 87" stroke="#7c2d12" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M152 128 C152 104 200 104 200 128 Z" fill="url(#hzShirt2)"/>
+        <!-- Shared Tablet -->
+        <rect x="116" y="106" width="52" height="34" rx="5" fill="#1e293b" stroke="#cbd5e1" stroke-width="1.5"/>
+        <rect x="121" y="111" width="42" height="24" rx="3" fill="#f8fafc"/>
+        <rect x="125" y="115" width="18" height="4" rx="2" fill="#f59e0b"/>
+        <rect x="125" y="122" width="32" height="3" rx="1.5" fill="#94a3b8"/>
+        <rect x="125" y="128" width="24" height="3" rx="1.5" fill="#10b981"/>
+        <!-- Floating Checklist Card -->
+        <rect x="216" y="30" width="78" height="58" rx="10" fill="rgba(255,255,255,0.88)" stroke="#ffffff" stroke-width="1.5"/>
+        <path d="M228 48 L233 53 L241 44" stroke="#10b981" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="248" y="46" width="34" height="5" rx="2.5" fill="#cbd5e1"/>
+        <path d="M228 66 L233 71 L241 62" stroke="#f59e0b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="248" y="64" width="28" height="5" rx="2.5" fill="#cbd5e1"/>
       </svg>`,
     "home-automation": `
-      <svg viewBox="0 0 260 116" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <rect x="98" y="32" width="64" height="52" rx="8" fill="rgba(56,189,248,0.12)" stroke="#38bdf8" stroke-width="1.5" />
-        <rect x="114" y="46" width="32" height="24" rx="4" fill="rgba(245,158,11,0.22)" stroke="#f59e0b" stroke-width="1.2" />
-        <path d="M98 44 H84 M98 58 H84 M98 72 H84 M162 44 H176 M162 58 H176 M162 72 H176" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" />
-        <circle cx="48" cy="58" r="22" fill="rgba(245,158,11,0.1)" stroke="#f59e0b" stroke-width="1.4" />
-        <path d="M48 44 V56 M40 52 C40 62 56 62 56 52" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" />
-        <circle cx="212" cy="58" r="22" fill="rgba(16,185,129,0.1)" stroke="#10b981" stroke-width="1.4" />
-        <path d="M202 58 C207 50 217 50 222 58 M206 64 C209 59 215 59 218 64" stroke="#10b981" stroke-width="2" stroke-linecap="round" />
-      </svg>`,
-    "digital-factory": `
-      <svg viewBox="0 0 260 116" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <path d="M24 92 V48 L56 64 V48 L88 64 V48 L120 64 V92 H24 Z" fill="rgba(56,189,248,0.1)" stroke="#38bdf8" stroke-width="1.5" stroke-linejoin="round" />
-        <rect x="40" y="72" width="14" height="20" rx="2" fill="#38bdf8" opacity="0.4" />
-        <rect x="72" y="72" width="14" height="20" rx="2" fill="#38bdf8" opacity="0.4" />
-        <rect x="166" y="18" width="44" height="20" rx="5" fill="rgba(245,158,11,0.15)" stroke="#f59e0b" stroke-width="1.3" />
-        <rect x="140" y="74" width="40" height="20" rx="5" fill="rgba(16,185,129,0.14)" stroke="#10b981" stroke-width="1.3" />
-        <rect x="194" y="74" width="40" height="20" rx="5" fill="rgba(16,185,129,0.14)" stroke="#10b981" stroke-width="1.3" />
-        <path d="M188 38 V56 M160 56 H214 M160 56 V74 M214 56 V74" stroke="#64748b" stroke-width="1.5" />
-        <path d="M120 72 H140" stroke="#64748b" stroke-width="1.5" stroke-dasharray="3 2" />
-      </svg>`,
-    "jewellery-management": `
-      <svg viewBox="0 0 260 116" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <polygon points="48,26 96,26 114,50 72,94 30,50" fill="rgba(245,158,11,0.12)" stroke="#f59e0b" stroke-width="1.6" stroke-linejoin="round" />
-        <path d="M30 50 H114 M48 26 L60 50 L72 94 M96 26 L84 50 L72 94" stroke="#f59e0b" stroke-width="1.2" opacity="0.7" />
-        <rect x="134" y="22" width="104" height="72" rx="10" fill="rgba(56,189,248,0.08)" stroke="#38bdf8" stroke-width="1.4" />
-        <rect x="148" y="36" width="46" height="7" rx="3" fill="#38bdf8" opacity="0.65" />
-        <rect x="148" y="52" width="76" height="5" rx="2.5" fill="rgba(148,163,184,0.4)" />
-        <rect x="148" y="64" width="60" height="5" rx="2.5" fill="rgba(148,163,184,0.3)" />
-        <rect x="148" y="76" width="38" height="8" rx="4" fill="#10b981" opacity="0.6" />
-      </svg>`,
-    "speed24-agency": `
-      <svg viewBox="0 0 260 116" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <rect x="24" y="20" width="124" height="76" rx="10" fill="rgba(56,189,248,0.08)" stroke="#38bdf8" stroke-width="1.4" />
-        <path d="M46 42 H60 L68 72 H114 L122 50 H64" stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
-        <circle cx="74" cy="82" r="4.5" fill="#f59e0b" />
-        <circle cx="108" cy="82" r="4.5" fill="#f59e0b" />
-        <rect x="166" y="20" width="72" height="34" rx="8" fill="rgba(16,185,129,0.1)" stroke="#10b981" stroke-width="1.3" />
-        <path d="M178 44 L192 34 L204 39 L224 27" stroke="#10b981" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
-        <rect x="166" y="62" width="72" height="34" rx="8" fill="rgba(245,158,11,0.09)" stroke="#f59e0b" stroke-width="1.3" />
-        <rect x="178" y="74" width="48" height="6" rx="3" fill="#f59e0b" opacity="0.6" />
-        <rect x="178" y="84" width="32" height="4" rx="2" fill="rgba(148,163,184,0.4)" />
+      <svg viewBox="0 0 320 180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="haBg" x1="0" y1="0" x2="320" y2="180" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#f3eadc"/>
+            <stop offset="100%" stop-color="#dfecea"/>
+          </linearGradient>
+          <linearGradient id="haHoodie" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#0284c7"/>
+            <stop offset="100%" stop-color="#0369a1"/>
+          </linearGradient>
+        </defs>
+        <rect width="320" height="180" fill="url(#haBg)"/>
+        <!-- Cozy Lamp & Warm Glow -->
+        <circle cx="248" cy="54" r="34" fill="#fde68a" opacity="0.45"/>
+        <path d="M232 62 L240 36 H256 L264 62 Z" fill="#f59e0b"/>
+        <rect x="246" y="62" width="4" height="62" fill="#78716c"/>
+        <rect x="234" y="124" width="28" height="6" rx="3" fill="#57534e"/>
+        <!-- Desk / Counter -->
+        <rect x="0" y="130" width="320" height="50" fill="#d6c5b3"/>
+        <!-- Friendly Engineer -->
+        <circle cx="114" cy="70" r="20" fill="#d99b78"/>
+        <path d="M94 68 C94 50 134 50 134 68 C128 58 100 58 94 68 Z" fill="#29201b"/>
+        <circle cx="107" cy="71" r="2.2" fill="#1c1917"/>
+        <circle cx="121" cy="71" r="2.2" fill="#1c1917"/>
+        <path d="M108 79 Q114 84 120 79" stroke="#7c2d12" stroke-width="2" stroke-linecap="round"/>
+        <path d="M84 130 C84 96 144 96 144 130 Z" fill="url(#haHoodie)"/>
+        <!-- Smartphone Control -->
+        <rect x="136" y="88" width="24" height="40" rx="5" fill="#0f172a" stroke="#cbd5e1" stroke-width="1.5"/>
+        <rect x="140" y="93" width="16" height="28" rx="2" fill="#e0f2fe"/>
+        <circle cx="148" cy="107" r="4" fill="#f59e0b"/>
+        <!-- Floating Smart Home Nodes -->
+        <rect x="174" y="34" width="54" height="38" rx="9" fill="rgba(255,255,255,0.88)" stroke="#ffffff"/>
+        <path d="M201 44 V52 M195 49 C195 57 207 57 207 49" stroke="#f59e0b" stroke-width="2.4" stroke-linecap="round"/>
+        <rect x="174" y="84" width="54" height="38" rx="9" fill="rgba(255,255,255,0.88)" stroke="#ffffff"/>
+        <path d="M191 105 C197 96 205 96 211 105 M195 110 C198 105 204 105 207 110" stroke="#10b981" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M160 98 L174 54 M160 106 L174 103" stroke="#0284c7" stroke-width="1.6" stroke-dasharray="3 3"/>
       </svg>`
   };
 
-  function getProjectPreviewSvg(project) {
-    return PROJECT_SVGS[project.id] || PROJECT_SVGS["nool360"];
+  function getProjectPreviewMarkup(project) {
+    if (PROJECT_IMAGE_ALT[project.id]) {
+      const alt = escapeHtml(PROJECT_IMAGE_ALT[project.id]);
+      return `<img src="assets/projects/${escapeHtml(project.id)}.jpg?v=8" alt="${alt}" loading="lazy" />`;
+    }
+    return PROJECT_FALLBACK_SVGS[project.id] || "";
   }
 
   /* 04 / Projects */
@@ -452,7 +417,7 @@
         (proj) => `
         <article class="project-card card spotlight">
           <div class="project-preview">
-            ${getProjectPreviewSvg(proj)}
+            ${getProjectPreviewMarkup(proj)}
           </div>
           <div>
             <div class="project-title-row">
