@@ -262,14 +262,14 @@
       return `
         <svg viewBox="0 0 260 104" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <rect x="6" y="6" width="248" height="92" rx="8" stroke="rgba(148,163,184,0.22)" />
-          <rect x="16" y="16" width="44" height="72" rx="4" fill="rgba(56,189,248,0.08)" />
-          <rect x="22" y="24" width="32" height="5" rx="2" fill="#38bdf8" opacity="0.6" />
+          <rect x="16" y="16" width="44" height="72" rx="4" fill="rgba(245,158,11,0.09)" />
+          <rect x="22" y="24" width="32" height="5" rx="2" fill="#f59e0b" opacity="0.7" />
           <rect x="22" y="35" width="26" height="4" rx="2" fill="rgba(148,163,184,0.35)" />
           <rect x="22" y="44" width="30" height="4" rx="2" fill="rgba(148,163,184,0.25)" />
-          <rect x="70" y="16" width="84" height="34" rx="5" fill="rgba(59,130,246,0.1)" stroke="rgba(59,130,246,0.25)" />
+          <rect x="70" y="16" width="84" height="34" rx="5" fill="rgba(56,189,248,0.09)" stroke="rgba(56,189,248,0.25)" />
           <path d="M78 40 L94 30 L110 35 L126 23 L146 28" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" />
-          <rect x="162" y="16" width="82" height="34" rx="5" fill="rgba(16,185,129,0.08)" stroke="rgba(16,185,129,0.25)" />
-          <rect x="172" y="25" width="24" height="16" rx="3" fill="#10b981" opacity="0.45" />
+          <rect x="162" y="16" width="82" height="34" rx="5" fill="rgba(16,185,129,0.09)" stroke="rgba(16,185,129,0.25)" />
+          <rect x="172" y="25" width="24" height="16" rx="3" fill="#10b981" opacity="0.5" />
           <rect x="202" y="27" width="32" height="5" rx="2" fill="rgba(148,163,184,0.4)" />
           <rect x="202" y="35" width="22" height="4" rx="2" fill="rgba(148,163,184,0.25)" />
           <rect x="70" y="58" width="174" height="30" rx="5" fill="rgba(148,163,184,0.06)" />
@@ -283,13 +283,13 @@
       return `
         <svg viewBox="0 0 260 104" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <rect x="6" y="6" width="248" height="92" rx="8" stroke="rgba(148,163,184,0.22)" />
-          <rect x="16" y="16" width="70" height="24" rx="4" fill="rgba(129,140,248,0.12)" stroke="rgba(129,140,248,0.3)" />
+          <rect x="16" y="16" width="70" height="24" rx="4" fill="rgba(245,158,11,0.1)" stroke="rgba(245,158,11,0.3)" />
           <rect x="94" y="16" width="70" height="24" rx="4" fill="rgba(56,189,248,0.1)" stroke="rgba(56,189,248,0.25)" />
           <rect x="172" y="16" width="72" height="24" rx="4" fill="rgba(16,185,129,0.1)" stroke="rgba(16,185,129,0.25)" />
           <rect x="16" y="48" width="228" height="40" rx="5" fill="rgba(148,163,184,0.06)" />
-          <rect x="26" y="58" width="60" height="5" rx="2" fill="#818cf8" opacity="0.6" />
+          <rect x="26" y="58" width="60" height="5" rx="2" fill="#f59e0b" opacity="0.65" />
           <rect x="100" y="58" width="48" height="5" rx="2" fill="rgba(148,163,184,0.35)" />
-          <rect x="176" y="58" width="54" height="5" rx="2" fill="#34d399" opacity="0.55" />
+          <rect x="176" y="58" width="54" height="5" rx="2" fill="#10b981" opacity="0.55" />
           <rect x="26" y="72" width="190" height="4" rx="2" fill="rgba(148,163,184,0.22)" />
         </svg>
       `;
@@ -298,13 +298,13 @@
     return `
       <svg viewBox="0 0 260 104" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <rect x="6" y="6" width="248" height="92" rx="8" stroke="rgba(148,163,184,0.22)" />
-        <rect x="20" y="34" width="56" height="36" rx="6" fill="rgba(56,189,248,0.12)" stroke="#38bdf8" stroke-width="1.2" />
-        <rect x="102" y="34" width="56" height="36" rx="6" fill="rgba(129,140,248,0.12)" stroke="#818cf8" stroke-width="1.2" />
+        <rect x="20" y="34" width="56" height="36" rx="6" fill="rgba(245,158,11,0.12)" stroke="#f59e0b" stroke-width="1.2" />
+        <rect x="102" y="34" width="56" height="36" rx="6" fill="rgba(56,189,248,0.12)" stroke="#38bdf8" stroke-width="1.2" />
         <rect x="184" y="20" width="56" height="26" rx="5" fill="rgba(16,185,129,0.12)" stroke="#10b981" stroke-width="1.2" />
-        <rect x="184" y="58" width="56" height="26" rx="5" fill="rgba(59,130,246,0.12)" stroke="#3b82f6" stroke-width="1.2" />
+        <rect x="184" y="58" width="56" height="26" rx="5" fill="rgba(245,158,11,0.12)" stroke="#f59e0b" stroke-width="1.2" />
         <path d="M76 52 H102 M158 52 L184 33 M158 52 L184 71" stroke="#64748b" stroke-width="1.4" stroke-dasharray="3 2" />
-        <circle cx="48" cy="52" r="5" fill="#38bdf8" opacity="0.7" />
-        <circle cx="130" cy="52" r="5" fill="#818cf8" opacity="0.7" />
+        <circle cx="48" cy="52" r="5" fill="#f59e0b" opacity="0.75" />
+        <circle cx="130" cy="52" r="5" fill="#38bdf8" opacity="0.75" />
       </svg>
     `;
   }
@@ -488,7 +488,7 @@
         if (!text) return;
         try {
           await navigator.clipboard.writeText(text);
-          showToast(`Copied "${text}" to clipboard`);
+          showToast(`Copied "${text}" — looking forward to connecting!`);
         } catch (_) {
           showToast(`Contact: ${text}`);
         }
