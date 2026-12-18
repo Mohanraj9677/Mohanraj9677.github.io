@@ -429,7 +429,7 @@
         badge: "LANG",
         title: "Languages & Base",
         subtitle: "Tamil & English (Fluent)",
-        meta: "Coimbatore, Tamil Nadu, IN",
+        meta: "Salem, Tamil Nadu, IN",
         primary: false
       }
     ];
