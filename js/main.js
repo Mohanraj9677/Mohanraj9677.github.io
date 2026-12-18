@@ -260,6 +260,9 @@
     "smart-ticketing": "Support specialist resolving a ticket card at a desk",
     "nool360": "Textile operations manager with tablet beside yarn cones and loom",
     "telthcare": "Doctor discussing an appointment calendar tablet with a patient",
+    "textile-management": "Supervisor inspecting patterned fabric on an industrial loom in a textile mill",
+    "homezy": "Couple planning household tasks together on a tablet",
+    "home-automation": "Woman controlling lights, temperature and home security from her phone",
     "msme": "Business founders collaborating over a laptop with growth charts",
     "broadcasting": "Creator smiling at a studio desk with microphone and camera",
     "digital-factory": "Factory team lead coordinating with floor engineers",
@@ -267,55 +270,12 @@
     "speed24-agency": "Online store owner packing an order beside a laptop"
   };
 
-  const PROJECT_FALLBACK_SVGS = {
-    "homezy": `
-      <svg viewBox="0 0 260 116" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <path d="M30 56 L72 22 L114 56 V94 H30 V56 Z" fill="rgba(245,158,11,0.1)" stroke="#f59e0b" stroke-width="1.6" stroke-linejoin="round" />
-        <rect x="61" y="64" width="22" height="30" rx="3" fill="rgba(56,189,248,0.22)" stroke="#38bdf8" stroke-width="1.3" />
-        <rect x="134" y="22" width="104" height="72" rx="10" fill="rgba(16,185,129,0.08)" stroke="#10b981" stroke-width="1.4" />
-        <path d="M148 40 L153 45 L162 36 M148 58 L153 63 L162 54 M148 76 L153 81 L162 72" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-        <rect x="170" y="38" width="54" height="6" rx="3" fill="rgba(148,163,184,0.45)" />
-        <rect x="170" y="56" width="42" height="6" rx="3" fill="rgba(148,163,184,0.45)" />
-        <rect x="170" y="74" width="50" height="6" rx="3" fill="rgba(148,163,184,0.45)" />
-      </svg>`,
-    "home-automation": `
-      <svg viewBox="0 0 260 116" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <rect x="98" y="32" width="64" height="52" rx="8" fill="rgba(56,189,248,0.12)" stroke="#38bdf8" stroke-width="1.5" />
-        <rect x="114" y="46" width="32" height="24" rx="4" fill="rgba(245,158,11,0.22)" stroke="#f59e0b" stroke-width="1.2" />
-        <path d="M98 44 H84 M98 58 H84 M98 72 H84 M162 44 H176 M162 58 H176 M162 72 H176" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" />
-        <circle cx="48" cy="58" r="22" fill="rgba(245,158,11,0.1)" stroke="#f59e0b" stroke-width="1.4" />
-        <path d="M48 44 V56 M40 52 C40 62 56 62 56 52" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" />
-        <circle cx="212" cy="58" r="22" fill="rgba(16,185,129,0.1)" stroke="#10b981" stroke-width="1.4" />
-        <path d="M202 58 C207 50 217 50 222 58 M206 64 C209 59 215 59 218 64" stroke="#10b981" stroke-width="2" stroke-linecap="round" />
-      </svg>`,
-    "textile-management": `
-      <svg viewBox="0 0 260 116" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Textile factory with yarn cones feeding a weaving loom" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">
-        <g stroke="#38bdf8" fill="#38bdf8" fill-opacity=".09">
-          <path d="M30 96V22H44L46 47L76 29V47L108 29V96Z"/>
-          <path d="M30 29H44M42 59H55V70H42ZM63 59H76V70H63ZM84 59H97V70H84Z"/>
-          <path d="M56 96V79H82V96M56 85H82M56 90H82"/>
-        </g>
-        <path d="M20 96H240" stroke="#94a3b8" opacity=".55"/>
-        <g stroke="#f59e0b" fill="#f59e0b" fill-opacity=".14">
-          <path d="M124 95L128 66H138L142 95ZM127 74H139M126 81H140M125 88H141"/>
-          <path d="M133 66V42Q133 36 139 36H165"/>
-          <path d="M164 28H214V44H164ZM171 28V44M178 28V44M185 28V44M192 28V44M199 28V44M206 28V44"/>
-        </g>
-        <g stroke="#10b981" fill="#10b981" fill-opacity=".12">
-          <path d="M154 96V24H162V96ZM216 96V24H224V96ZM162 53H216V60H162Z"/>
-          <path d="M168 44V53M175 44V53M182 44V53M189 44V53M196 44V53M203 44V53M210 44V53"/>
-          <path d="M168 60H210V78H168ZM168 67L175 72L182 67L189 72L196 67L203 72L210 67"/>
-          <rect x="162" y="78" width="54" height="11" rx="5.5"/>
-        </g>
-      </svg>`
-  };
-
   function getProjectPreviewMarkup(project) {
     if (PROJECT_IMAGE_ALT[project.id]) {
       const alt = escapeHtml(PROJECT_IMAGE_ALT[project.id]);
-      return `<img src="assets/projects/${escapeHtml(project.id)}.jpg?v=8" alt="${alt}" loading="lazy" />`;
+      return `<img src="assets/projects/${escapeHtml(project.id)}.jpg?v=10" alt="${alt}" loading="lazy" />`;
     }
-    return PROJECT_FALLBACK_SVGS[project.id] || "";
+    return "";
   }
 
   /* 04 / Projects */
