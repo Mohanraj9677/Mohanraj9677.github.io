@@ -332,18 +332,18 @@
         <article class="project-card card spotlight">
           <div class="project-preview">
             ${getProjectPreviewMarkup(proj)}
+            <span class="project-badge">${escapeHtml(proj.categoryLabel)}</span>
           </div>
           <div>
             <div class="project-title-row">
               <h3 class="project-title">${escapeHtml(proj.title)}</h3>
-              <span class="project-badge">${escapeHtml(proj.categoryLabel)}</span>
             </div>
             <p class="project-stack-line">${escapeHtml(proj.stack.slice(0, 4).join(" • "))}</p>
             <p class="project-desc">${escapeHtml(proj.shortDescription)}</p>
           </div>
           <div class="project-footer">
             <span class="project-role-label">${escapeHtml(proj.subtitle)}</span>
-            <button type="button" class="project-action" data-project-id="${escapeHtml(proj.id)}">
+            <button type="button" class="project-action" aria-label="View details for ${escapeHtml(proj.title)}" data-project-id="${escapeHtml(proj.id)}">
               Details &rarr;
             </button>
           </div>
