@@ -31,9 +31,9 @@
   --radius-md: 16px;
   --radius-lg: 22px;
 
-  --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
-  --font-display: "Space Grotesk", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-display: "Outfit", "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   --container-max: 1180px;
@@ -1079,14 +1079,16 @@ button {
 }
 
 .project-preview {
-  height: 122px;
+  height: 142px;
   border-radius: var(--radius-sm);
-  background: var(--surface-preview);
+  background:
+    radial-gradient(circle at 80% 20%, var(--accent-glow), transparent 60%),
+    var(--surface-preview);
   border: 1px solid var(--border);
   overflow: hidden;
   display: grid;
   place-items: center;
-  padding: 10px;
+  padding: 12px;
 }
 
 .project-preview svg {
