@@ -1380,6 +1380,27 @@ button {
   margin: 0;
 }
 
+.back-to-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-soft);
+  font-weight: 600;
+  font-size: 0.8rem;
+  transition: border-color var(--transition), color var(--transition), transform var(--transition);
+}
+
+.back-to-top:hover {
+  border-color: var(--border-strong);
+  color: var(--accent-warm);
+  text-decoration: none;
+  transform: translateY(-1px);
+}
+
 /* Modal */
 .modal-backdrop {
   position: fixed;

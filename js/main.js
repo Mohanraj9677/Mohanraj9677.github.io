@@ -144,6 +144,18 @@
     if (printBtn) printBtn.addEventListener("click", () => window.print());
     if (heroDownloadBtn) heroDownloadBtn.addEventListener("click", () => window.print());
 
+    document.querySelectorAll('a[href="#top"]').forEach((link) => {
+      link.addEventListener("click", (e) => {
+        e.preventDefault();
+        const reducedMotion =
+          window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
+        if (window.location.hash === "#top" && window.history && window.history.replaceState) {
+          window.history.replaceState(null, "", window.location.pathname + window.location.search);
+        }
+      });
+    });
+
     const sections = document.querySelectorAll("main section[id]");
     const navLinks = primaryNav ? Array.from(primaryNav.querySelectorAll("a")) : [];
     if ("IntersectionObserver" in window && sections.length && navLinks.length) {
