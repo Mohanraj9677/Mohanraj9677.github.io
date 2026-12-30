@@ -346,5 +346,132 @@ window.PORTFOLIO_DATA = {
       score: "81%",
       primary: false
     }
+  ],
+
+  services: [
+    {
+      icon: "</>",
+      title: "Team Leadership & Planning",
+      description:
+        "Technical planning, task breakdown, sprint coordination, and hands-on guidance across cross-functional engineering teams."
+    },
+    {
+      icon: "API",
+      title: "Backend & Multi-Tenant SaaS",
+      description:
+        "Designing scalable REST & GraphQL APIs, schema-isolated multi-tenancy, and domain workflows in NestJS, Django, and Laravel."
+    },
+    {
+      icon: "UI",
+      title: "Frontend Engineering",
+      description:
+        "Building responsive, intuitive interfaces with React, Redux, Vite, Vue.js, Tailwind CSS, and React Native / Expo."
+    },
+    {
+      icon: "DB",
+      title: "Database Architecture",
+      description:
+        "Relational schema modeling, migration planning, and query tuning across PostgreSQL, MySQL, SQL Server, and MongoDB."
+    },
+    {
+      icon: "AWS",
+      title: "Cloud & DevOps Delivery",
+      description:
+        "Production deployments and environment setup using AWS (EC2, RDS, S3, Lambda), Docker, Nginx, PM2, and CI/CD."
+    },
+    {
+      icon: "SEC",
+      title: "QA, Auth & VAPT Readiness",
+      description:
+        "Implementing RBAC, OTP flows, and Microsoft Entra ID alongside UAT validation, defect triage, and security remediation."
+    }
+  ],
+
+  processSteps: [
+    {
+      step: "01",
+      title: "Domain Discovery",
+      detail: "Translate operational requirements into clear workflows & milestones."
+    },
+    {
+      step: "02",
+      title: "Schema & API Design",
+      detail: "Model relational tables, multi-tenant boundaries & API contracts."
+    },
+    {
+      step: "03",
+      title: "Full Stack Build",
+      detail: "Deliver modular backend services, auth & responsive UIs."
+    },
+    {
+      step: "04",
+      title: "QA, UAT & VAPT",
+      detail: "Resolve integration defects, harden security & validate edge cases."
+    },
+    {
+      step: "05",
+      title: "Cloud Release",
+      detail: "Deploy reliably to AWS & Linux with CI/CD & ongoing support."
+    }
+  ],
+
+  proficiencies: [
+    { name: "Node.js / NestJS", tag: "Core Backend", level: 95, badge: "NJ", color: "#10b981" },
+    { name: "React & TypeScript", tag: "Core Frontend", level: 94, badge: "TS", color: "#38bdf8" },
+    { name: "Python / Django", tag: "Enterprise APIs", level: 90, badge: "PY", color: "#f59e0b" },
+    { name: "PHP / Laravel & Magento", tag: "Web & E-Commerce", level: 92, badge: "PHP", color: "#818cf8" },
+    { name: "PostgreSQL & MySQL", tag: "Data Modeling", level: 93, badge: "SQL", color: "#3b82f6" },
+    { name: "AWS, Docker & CI/CD", tag: "Cloud & Delivery", level: 88, badge: "AWS", color: "#f97316" }
+  ],
+
+  milestones: [
+    {
+      year: "2016",
+      title: "B.E. Computer Science",
+      subtitle: "Jayalakshmi Institute of Technology (73%)"
+    },
+    {
+      year: "2018",
+      title: "Web Developer",
+      subtitle: "Rasi Infotech — PHP, Laravel, Drupal & MySQL"
+    },
+    {
+      year: "2019",
+      title: "Magento / Web Developer",
+      subtitle: "Success Resources India — Multi-site E-Commerce"
+    },
+    {
+      year: "2022",
+      title: "Senior Software Developer",
+      subtitle: "Cloudvalley Technologies LLP — Enterprise Systems"
+    },
+    {
+      year: "2024 – Now",
+      title: "Development Team Lead",
+      subtitle: "Tamilzorous Pvt Ltd — Multi-Tenant SaaS & ERPs"
+    }
+  ],
+
+  faqs: [
+    {
+      question: "What technologies and stacks do you specialize in?",
+      answer:
+        "I work across the full stack with TypeScript, JavaScript, Python, and PHP—specifically Node.js/NestJS, React (v18), Vite, Vue.js, Django, and Laravel, backed by PostgreSQL, MySQL, SQL Server, MongoDB, and AWS (EC2, RDS, S3, Lambda)."
+    },
+    {
+      question: "What does your Development Team Lead role cover?",
+      answer:
+        "At Tamilzorous Private Limited (Oct 2024 – Present), I lead technical planning, task breakdown, API and schema design, hands-on full stack implementation, cross-functional QA/UAT coordination, and security remediation."
+    },
+    {
+      question: "Have you built multi-tenant SaaS and enterprise ERP platforms?",
+      answer:
+        "Yes. My work includes schema-based multi-tenant textile SaaS ERPs (Nool360), automotive workshop operations (Paddock One / Job Tracker), enterprise SLA ticketing (Smart Ticketing), and healthcare scheduling platforms (TelthCare)."
+    },
+    {
+      question: "How do you support production readiness and security?",
+      answer:
+        "I oversee database migration planning, role-based access control (RBAC), OTP and Microsoft Entra ID authentication, SonarQube checks, environment configuration (Docker, Nginx, PM2), and VAPT remediation ahead of production launches."
+    }
   ]
 };

@@ -14,12 +14,17 @@
   const yearEl = document.getElementById("current-year");
   const toastEl = document.getElementById("toast");
 
+  const servicesContainerEl = document.getElementById("services-container");
+  const processContainerEl = document.getElementById("process-container");
+  const proficiencyContainerEl = document.getElementById("proficiency-container");
   const skillFiltersEl = document.getElementById("skill-filters");
   const skillsContainerEl = document.getElementById("skills-container");
-  const experienceContainerEl = document.getElementById("experience-container");
   const projectFiltersEl = document.getElementById("project-filters");
   const projectsContainerEl = document.getElementById("projects-container");
+  const milestonesContainerEl = document.getElementById("milestones-container");
+  const experienceContainerEl = document.getElementById("experience-container");
   const educationContainerEl = document.getElementById("education-container");
+  const faqContainerEl = document.getElementById("faq-container");
 
   const modalEl = document.getElementById("project-modal");
   const modalContentEl = document.getElementById("modal-content");
@@ -42,6 +47,21 @@
     engineering: "SYS"
   };
 
+  const PROJECT_IMAGE_ALT = {
+    "paddock-one": "Service advisor holding a tablet beside a car in a bright workshop",
+    "smart-ticketing": "Support specialist resolving a ticket card at a desk",
+    "nool360": "Textile operations manager with tablet beside yarn cones and loom",
+    "telthcare": "Doctor discussing an appointment calendar tablet with a patient",
+    "textile-management": "Supervisor inspecting patterned fabric on an industrial loom in a textile mill",
+    "homezy": "Couple planning household tasks together on a tablet",
+    "home-automation": "Woman controlling lights, temperature and home security from her phone",
+    "msme": "Business founders collaborating over a laptop with growth charts",
+    "broadcasting": "Creator smiling at a studio desk with microphone and camera",
+    "digital-factory": "Factory team lead coordinating with floor engineers",
+    "jewellery-management": "Boutique jeweller presenting a necklace beside a billing tablet",
+    "speed24-agency": "Online store owner packing an order beside a laptop"
+  };
+
   function escapeHtml(value) {
     return String(value)
       .replace(/&/g, "&amp;")
@@ -61,7 +81,7 @@
     }, 2400);
   }
 
-  /* Scroll Progress Bar */
+  /* Scroll Progress */
   function initScrollProgress() {
     if (!scrollProgressEl) return;
     const updateProgress = () => {
@@ -87,7 +107,7 @@
     });
   }
 
-  /* Dual Theme Switcher */
+  /* Dual Theme Switcher (Default Dark matching the references) */
   function applyTheme(theme) {
     const resolved = theme === "light" ? "light" : "dark";
     htmlEl.setAttribute("data-theme", resolved);
@@ -111,21 +131,18 @@
 
     if (savedTheme === "light" || savedTheme === "dark") {
       applyTheme(savedTheme);
-    } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) {
-      applyTheme("light");
     } else {
       applyTheme("dark");
     }
 
     themeButtons.forEach((btn) => {
       btn.addEventListener("click", () => {
-        const chosen = btn.getAttribute("data-set-theme");
-        applyTheme(chosen);
+        applyTheme(btn.getAttribute("data-set-theme"));
       });
     });
   }
 
-  /* Navigation & Resume Print */
+  /* Navigation, Smooth Back-to-Top & Print */
   function initNavigation() {
     if (mobileMenuBtn && primaryNav) {
       mobileMenuBtn.addEventListener("click", () => {
@@ -176,11 +193,69 @@
     }
   }
 
-  /* 02 / Technical Stack */
+  /* Services & Work Process */
+  function renderServices() {
+    if (servicesContainerEl && Array.isArray(data.services)) {
+      servicesContainerEl.innerHTML = data.services
+        .map(
+          (svc) => `
+          <article class="service-card card spotlight">
+            <span class="service-icon">${escapeHtml(svc.icon)}</span>
+            <h3>${escapeHtml(svc.title)}</h3>
+            <p>${escapeHtml(svc.description)}</p>
+          </article>`
+        )
+        .join("");
+      bindSpotlights(servicesContainerEl);
+    }
+
+    if (processContainerEl && Array.isArray(data.processSteps)) {
+      processContainerEl.innerHTML = data.processSteps
+        .map(
+          (st) => `
+          <div class="process-step">
+            <span class="process-num">${escapeHtml(st.step)}</span>
+            <h4>${escapeHtml(st.title)}</h4>
+            <p>${escapeHtml(st.detail)}</p>
+          </div>`
+        )
+        .join("");
+    }
+  }
+
+  /* Core Proficiency Bars */
+  function renderProficiencies() {
+    if (!proficiencyContainerEl || !Array.isArray(data.proficiencies)) return;
+    proficiencyContainerEl.innerHTML = data.proficiencies
+      .map(
+        (prof) => `
+        <article class="prof-card card spotlight">
+          <div class="prof-top">
+            <div class="prof-title-wrap">
+              <span class="prof-badge" style="color: ${escapeHtml(prof.color)}; background: ${escapeHtml(prof.color)}1a;">
+                ${escapeHtml(prof.badge)}
+              </span>
+              <div>
+                <span class="prof-name">${escapeHtml(prof.name)}</span>
+                <span class="prof-tag">${escapeHtml(prof.tag)}</span>
+              </div>
+            </div>
+          </div>
+          <div class="prof-bar-track" aria-hidden="true">
+            <div class="prof-bar-fill" style="width: ${Number(prof.level)}%; background: ${escapeHtml(prof.color)};"></div>
+          </div>
+        </article>`
+      )
+      .join("");
+
+    bindSpotlights(proficiencyContainerEl);
+  }
+
+  /* Technical Stack Categories */
   function renderSkillFilters() {
     if (!skillFiltersEl) return;
     const filters = [
-      { id: "all", label: "All" },
+      { id: "all", label: "All Categories" },
       ...data.skillCategories.map((c) => ({ id: c.id, label: c.label }))
     ];
 
@@ -236,61 +311,15 @@
     bindSpotlights(skillsContainerEl);
   }
 
-  /* 03 / Career */
-  function renderExperience() {
-    if (!experienceContainerEl) return;
-    experienceContainerEl.innerHTML = data.experience
-      .map(
-        (exp) => `
-        <article class="career-item card spotlight ${exp.current ? "current" : ""}">
-          <div class="career-top">
-            <div class="career-heading">
-              <span class="career-dot" aria-hidden="true"></span>
-              <div>
-                <h3 class="career-role">${escapeHtml(exp.role)}</h3>
-                <p class="career-company">${escapeHtml(exp.company)}</p>
-              </div>
-            </div>
-            <span class="career-period">${escapeHtml(exp.period)}</span>
-          </div>
-          <ul class="career-bullets">
-            ${exp.highlights.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}
-          </ul>
-          <div class="tag-list career-tags">
-            ${exp.tags.map((tag) => `<span class="tag">${escapeHtml(tag)}</span>`).join("")}
-          </div>
-        </article>`
-      )
-      .join("");
-
-    bindSpotlights(experienceContainerEl);
-  }
-
-  /* Human-Centered Illustrations for Each Project */
-  const PROJECT_IMAGE_ALT = {
-    "paddock-one": "Service advisor holding a tablet beside a car in a bright workshop",
-    "smart-ticketing": "Support specialist resolving a ticket card at a desk",
-    "nool360": "Textile operations manager with tablet beside yarn cones and loom",
-    "telthcare": "Doctor discussing an appointment calendar tablet with a patient",
-    "textile-management": "Supervisor inspecting patterned fabric on an industrial loom in a textile mill",
-    "homezy": "Couple planning household tasks together on a tablet",
-    "home-automation": "Woman controlling lights, temperature and home security from her phone",
-    "msme": "Business founders collaborating over a laptop with growth charts",
-    "broadcasting": "Creator smiling at a studio desk with microphone and camera",
-    "digital-factory": "Factory team lead coordinating with floor engineers",
-    "jewellery-management": "Boutique jeweller presenting a necklace beside a billing tablet",
-    "speed24-agency": "Online store owner packing an order beside a laptop"
-  };
-
+  /* Projects */
   function getProjectPreviewMarkup(project) {
     if (PROJECT_IMAGE_ALT[project.id]) {
       const alt = escapeHtml(PROJECT_IMAGE_ALT[project.id]);
-      return `<img src="assets/projects/${escapeHtml(project.id)}.jpg?v=10" alt="${alt}" loading="lazy" />`;
+      return `<img src="assets/projects/${escapeHtml(project.id)}.jpg?v=14" alt="${alt}" loading="lazy" />`;
     }
     return "";
   }
 
-  /* 04 / Projects */
   function renderProjectFilters() {
     if (!projectFiltersEl) return;
     const counts = {
@@ -355,7 +384,7 @@
           </div>
           <div class="project-footer">
             <span class="project-role-label">${escapeHtml(proj.subtitle)}</span>
-            <button type="button" class="project-action" aria-label="View details for ${escapeHtml(proj.title)}" data-project-id="${escapeHtml(proj.id)}">
+            <button type="button" class="project-action" data-project-id="${escapeHtml(proj.id)}">
               Details &rarr;
             </button>
           </div>
@@ -426,7 +455,52 @@
     });
   }
 
-  /* 05 / Education & Credentials (4 Balanced Columns) */
+  /* Milestones & Experience */
+  function renderMilestones() {
+    if (!milestonesContainerEl || !Array.isArray(data.milestones)) return;
+    milestonesContainerEl.innerHTML = data.milestones
+      .map(
+        (ms, idx) => `
+        <div class="milestone-node">
+          <div class="milestone-circle">0${idx + 1}</div>
+          <span class="milestone-year">${escapeHtml(ms.year)}</span>
+          <h4>${escapeHtml(ms.title)}</h4>
+          <p>${escapeHtml(ms.subtitle)}</p>
+        </div>`
+      )
+      .join("");
+  }
+
+  function renderExperience() {
+    if (!experienceContainerEl) return;
+    experienceContainerEl.innerHTML = data.experience
+      .map(
+        (exp) => `
+        <article class="career-item card spotlight ${exp.current ? "current" : ""}">
+          <div class="career-top">
+            <div class="career-heading">
+              <span class="career-dot" aria-hidden="true"></span>
+              <div>
+                <h3 class="career-role">${escapeHtml(exp.role)}</h3>
+                <p class="career-company">${escapeHtml(exp.company)}</p>
+              </div>
+            </div>
+            <span class="career-period">${escapeHtml(exp.period)}</span>
+          </div>
+          <ul class="career-bullets">
+            ${exp.highlights.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}
+          </ul>
+          <div class="tag-list career-tags">
+            ${exp.tags.map((tag) => `<span class="tag">${escapeHtml(tag)}</span>`).join("")}
+          </div>
+        </article>`
+      )
+      .join("");
+
+    bindSpotlights(experienceContainerEl);
+  }
+
+  /* Education & Credentials */
   function renderEducation() {
     if (!educationContainerEl) return;
     const cards = [
@@ -441,7 +515,7 @@
         badge: "LANG",
         title: "Languages & Base",
         subtitle: "Tamil & English (Fluent)",
-        meta: "Salem, Tamil Nadu, IN",
+        meta: "Salem & Coimbatore, TN",
         primary: false
       }
     ];
@@ -461,7 +535,41 @@
     bindSpotlights(educationContainerEl);
   }
 
-  /* Copy Buttons */
+  /* FAQ Accordion */
+  function renderFaqs() {
+    if (!faqContainerEl || !Array.isArray(data.faqs)) return;
+    faqContainerEl.innerHTML = data.faqs
+      .map(
+        (item, idx) => `
+        <div class="faq-item card ${idx === 0 ? "open" : ""}">
+          <button
+            type="button"
+            class="faq-trigger"
+            aria-expanded="${idx === 0}"
+          >
+            <span>${escapeHtml(item.question)}</span>
+            <span class="faq-chevron" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-answer" ${idx === 0 ? "" : "hidden"}>
+            ${escapeHtml(item.answer)}
+          </div>
+        </div>`
+      )
+      .join("");
+
+    faqContainerEl.querySelectorAll(".faq-trigger").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const parent = btn.closest(".faq-item");
+        const answer = parent ? parent.querySelector(".faq-answer") : null;
+        if (!parent || !answer) return;
+        const isOpen = parent.classList.toggle("open");
+        btn.setAttribute("aria-expanded", String(isOpen));
+        answer.hidden = !isOpen;
+      });
+    });
+  }
+
+  /* Copy Actions */
   function initCopyActions() {
     document.querySelectorAll("[data-copy]").forEach((btn) => {
       btn.addEventListener("click", async () => {
@@ -512,12 +620,16 @@
   initTheme();
   initScrollProgress();
   initNavigation();
+  renderServices();
+  renderProficiencies();
   renderSkillFilters();
   renderSkills();
-  renderExperience();
   renderProjectFilters();
   renderProjects();
+  renderMilestones();
+  renderExperience();
   renderEducation();
+  renderFaqs();
   initModal();
   initCopyActions();
   initContactForm();

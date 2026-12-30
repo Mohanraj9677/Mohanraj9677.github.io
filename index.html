@@ -6,7 +6,7 @@
   <title>Mohanraj S — Development Team Lead | Full Stack Engineer</title>
   <meta
     name="description"
-    content="Portfolio of Mohanraj S, Development Team Lead and Full Stack Engineer with 9+ years of experience building enterprise platforms, multi-tenant SaaS, and human-friendly software."
+    content="Portfolio of Mohanraj S, Development Team Lead and Full Stack Engineer with 9+ years of experience building enterprise platforms, multi-tenant SaaS, and web applications."
   />
   <meta property="og:title" content="Mohanraj S — Development Team Lead | Full Stack Engineer" />
   <meta
@@ -21,7 +21,7 @@
     rel="stylesheet"
   />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=2" />
-  <link rel="stylesheet" href="css/style.css?v=13" />
+  <link rel="stylesheet" href="css/style.css?v=14" />
 </head>
 <body>
   <div id="top" aria-hidden="true"></div>
@@ -35,43 +35,28 @@
         <span class="brand-mark" aria-hidden="true">MS</span>
         <span class="brand-text">
           <strong>Mohanraj S</strong>
-          <small>Team Lead &bull; Full Stack</small>
         </span>
       </a>
 
       <nav class="nav-links" id="primary-nav" aria-label="Primary Navigation">
         <a href="#hero">Home</a>
-        <a href="#about">Approach</a>
-        <a href="#skills">Stack</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
         <a href="#experience">Journey</a>
-        <a href="#projects">Work</a>
-        <a href="#education">Credentials</a>
-        <a href="#contact">Say Hello</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
       </nav>
 
       <div class="header-actions">
-        <span class="status-pill" title="Available for consulting &amp; leadership opportunities">
-          <span class="status-dot" aria-hidden="true"></span>
-          <span>Open to Connect</span>
-        </span>
-
-        <button
-          type="button"
-          class="btn btn-outline btn-sm print-btn"
-          id="print-resume"
-          title="Download or print portfolio as PDF"
-        >
-          <span>Download CV</span>
-        </button>
-
-        <!-- Dual Theme Segmented Control -->
         <div class="theme-switch" role="group" aria-label="Color theme">
           <button
             type="button"
             class="theme-opt"
             data-set-theme="light"
             aria-label="Light mode"
-            title="Emerald &amp; Ivory"
+            title="Warm Light Mode"
           >
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="12" cy="12" r="4"></circle>
@@ -83,13 +68,18 @@
             class="theme-opt"
             data-set-theme="dark"
             aria-label="Dark mode"
-            title="Forest &amp; Mint"
+            title="Midnight Dark Mode"
           >
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
             </svg>
           </button>
         </div>
+
+        <a href="#contact" class="btn btn-primary btn-sm nav-cta">
+          <span>Let's Talk</span>
+          <span aria-hidden="true">&nearr;</span>
+        </a>
 
         <button
           type="button"
@@ -113,268 +103,300 @@
     <!-- Hero Section -->
     <section class="hero section" id="hero" aria-labelledby="hero-title">
       <div class="hero-grid-bg" aria-hidden="true"></div>
-      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="hero-ambient" aria-hidden="true"></div>
 
       <div class="container hero-layout">
         <div class="hero-copy">
-          <div class="greeting-pill">
-            <span class="wave-badge" aria-hidden="true">&#128075;</span>
-            <span>Hi, I'm <strong>Mohanraj S</strong> &bull; Salem, India</span>
+          <div class="hero-eyebrow-row">
+            <span class="hero-kicker">DEVELOPMENT TEAM LEAD &bull; FULL STACK ENGINEER</span>
           </div>
 
           <h1 id="hero-title" class="hero-title">
-            I build software<br />
-            for <em class="serif-accent">real teams.</em>
+            Hi, I'm<br />
+            <span class="hero-name-accent">Mohanraj S</span>
           </h1>
           <p class="hero-desc">
-            I’m a <strong>Development Team Lead &amp; Full Stack Engineer</strong> with 9+ years of experience.
-            I lead teams building SaaS platforms that help people run factories, manage clinics and serve customers.
+            I lead engineering teams and build scalable, high-performance enterprise platforms and
+            multi-tenant SaaS solutions that turn complex workflows into calm, reliable software.
           </p>
 
+          <div class="hero-pillars" aria-label="Core Strengths">
+            <span class="pillar-chip"><span class="pillar-dot"></span>Clean Architecture</span>
+            <span class="pillar-chip"><span class="pillar-dot"></span>Multi-Tenant SaaS</span>
+            <span class="pillar-chip"><span class="pillar-dot"></span>API &amp; Data Modeling</span>
+            <span class="pillar-chip"><span class="pillar-dot"></span>Team Leadership</span>
+          </div>
+
           <div class="hero-actions">
-            <a href="#projects" class="btn btn-primary">Explore My Work <span aria-hidden="true">↘</span></a>
+            <a href="#projects" class="btn btn-primary">
+              <span>View My Work</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
             <button type="button" class="btn btn-secondary" id="hero-download-cv">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                 <polyline points="7 10 12 15 17 10"></polyline>
                 <line x1="12" y1="15" x2="12" y2="3"></line>
               </svg>
-              <span>Download Resume</span>
+              <span>Download CV</span>
             </button>
           </div>
 
-          <div class="studio-mini-strip">
-            <div class="mini-stat card">
-              <strong>9+ Yrs</strong>
-              <span>Experience</span>
+          <div class="hero-tech-strip">
+            <span class="tech-strip-label">Tech I love working with:</span>
+            <div class="tech-orb-row" aria-label="Favorite Technologies">
+              <span class="tech-orb" title="React">React</span>
+              <span class="tech-orb" title="NestJS">NestJS</span>
+              <span class="tech-orb" title="TypeScript">TS</span>
+              <span class="tech-orb" title="Node.js">Node</span>
+              <span class="tech-orb" title="Python &amp; Django">Django</span>
+              <span class="tech-orb" title="PHP &amp; Laravel">Laravel</span>
+              <span class="tech-orb" title="PostgreSQL">PG</span>
+              <span class="tech-orb" title="AWS">AWS</span>
             </div>
-            <div class="mini-stat card">
-              <strong>12+</strong>
-              <span>Live Systems</span>
-            </div>
-            <div class="mini-stat card">
-              <strong>Tamil &amp; English</strong>
-              <span>Languages</span>
-            </div>
-          </div>
-          <div class="hero-quick-links">
-            <button type="button" class="chip-action" data-copy="smohanrajcse94@gmail.com" title="Copy email">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
-              <span>smohanrajcse94@gmail.com</span>
-            </button>
-            <button type="button" class="chip-action" data-copy="+91 9677498497" title="Copy phone">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-              <span>+91 9677498497</span>
-            </button>
           </div>
         </div>
 
-        <!-- Warm Studio Illustration + Human Snapshot Card -->
-        <div class="hero-visual-wrap" aria-label="Workspace and Current Role Snapshot">
-          <div class="studio-frame card">
+        <!-- Hero Right: 3D Avatar + Floating Glass Metrics Bar -->
+        <div class="hero-portrait-wrap" aria-label="Developer Portrait and Metrics">
+          <div class="portrait-stage">
+            <div class="portrait-halo" aria-hidden="true"></div>
             <img
-              src="assets/hero-illustration.jpg"
-              alt="Warm minimalist developer workspace with laptop, coffee mug, plant, and floating API cards"
-              class="studio-image"
-              width="640"
-              height="640"
+              src="assets/hero-avatar.jpg?v=14"
+              alt="3D illustrated portrait of Mohanraj S with glasses and warm orange studio halo"
+              class="portrait-image"
+              width="600"
+              height="600"
             />
-            <div class="studio-overlay-card">
-              <div class="studio-overlay-top">
-                <span class="status-dot" aria-hidden="true"></span>
-                <span>Currently at</span>
+
+            <div class="portrait-stats-glass">
+              <div class="p-stat">
+                <strong>9+</strong>
+                <span>Years<br />Experience</span>
               </div>
-              <strong>Tamilzorous Private Limited</strong>
-              <small>Development Team Lead &bull; Oct 2024 – Present</small>
+              <div class="p-stat">
+                <strong>12+</strong>
+                <span>Projects<br />Completed</span>
+              </div>
+              <div class="p-stat">
+                <strong>4</strong>
+                <span>Engineering<br />Teams</span>
+              </div>
             </div>
-          </div>
-
-        </div>
-      </div>
-
-      <!-- Core Stack Ribbon -->
-      <div class="container">
-        <div class="stack-ribbon" aria-label="Primary Technologies">
-          <span class="ribbon-title">Daily Toolkit</span>
-          <div class="ribbon-items">
-            <span class="ribbon-item">Node.js</span>
-            <span class="ribbon-item">NestJS</span>
-            <span class="ribbon-item">React &amp; TypeScript</span>
-            <span class="ribbon-item">Python / Django</span>
-            <span class="ribbon-item">PHP / Laravel</span>
-            <span class="ribbon-item">PostgreSQL</span>
-            <span class="ribbon-item">AWS &amp; Docker</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 01 / Approach & Story -->
-    <section class="section" id="about" aria-labelledby="about-heading">
+    <!-- About Me Section -->
+    <section class="section section-alt" id="about" aria-labelledby="about-heading">
       <div class="container">
-        <div class="section-header">
-          <span class="section-eyebrow">01 / MY APPROACH</span>
-          <h2 id="about-heading" class="section-title">
-            How I build &amp; <em class="serif-accent">lead</em> teams
+        <div class="about-split">
+          <div class="about-media-card card spotlight">
+            <img
+              src="assets/hero-illustration.jpg?v=14"
+              alt="Minimalist developer workspace with laptop, coffee mug, plant, and floating API cards"
+              class="about-desk-img"
+              loading="lazy"
+            />
+            <div class="about-role-badge">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>Tamilzorous Private Limited &bull; Oct 2024 – Present</span>
+            </div>
+          </div>
+
+          <div class="about-copy">
+            <span class="section-eyebrow">ABOUT ME</span>
+            <h2 id="about-heading" class="section-title">
+              Crafting Digital Experiences <em class="serif-accent">with Code</em>
+            </h2>
+            <p class="about-text">
+              I'm a Development Team Lead and Full Stack Engineer with <strong>9+ years</strong> of hands-on experience
+              across Node.js, NestJS, React, Python/Django, PHP/Laravel, PostgreSQL, and AWS. Starting in web and
+              e-commerce engineering in 2018, I've grown into leading enterprise platforms and multi-tenant SaaS teams.
+            </p>
+            <p class="about-text">
+              I care deeply about translating real operational workflows—across automotive workshops, textile SaaS ERPs,
+              healthcare scheduling, enterprise support, and IoT—into clean schemas, predictable APIs, and interfaces
+              teams enjoy using.
+            </p>
+
+            <div class="about-info-grid">
+              <div class="info-tile card">
+                <span class="info-label">Name</span>
+                <strong>Mohanraj S</strong>
+              </div>
+              <div class="info-tile card">
+                <span class="info-label">Location</span>
+                <strong>Salem, India</strong>
+              </div>
+              <button type="button" class="info-tile card info-copy" data-copy="smohanrajcse94@gmail.com" title="Copy email">
+                <span class="info-label">Email (Click to copy)</span>
+                <strong>smohanrajcse94@gmail.com</strong>
+              </button>
+              <div class="info-tile card">
+                <span class="info-label">Availability</span>
+                <strong class="avail-text"><span class="status-dot"></span> Open to Leadership &amp; Consulting</strong>
+              </div>
+            </div>
+
+            <div class="about-cta-row">
+              <a href="#contact" class="btn btn-primary btn-sm">Let's Connect &rarr;</a>
+              <button type="button" class="btn btn-secondary btn-sm" data-copy="+91 9677498497">
+                Copy Phone (+91 9677498497)
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- What I Do Best + Work Process -->
+    <section class="section" id="services" aria-labelledby="services-heading">
+      <div class="container">
+        <div class="section-header centered">
+          <span class="section-eyebrow">SKILLS &amp; SERVICES</span>
+          <h2 id="services-heading" class="section-title">
+            What I Do <em class="serif-accent">Best</em>
           </h2>
         </div>
 
-        <div class="cap-bento">
-          <article class="cap-wide card spotlight">
-            <div class="cap-wide-body">
-              <h3>Good architecture starts with listening to the people who use it.</h3>
-              <p>
-                Over the past 9+ years—starting with Core PHP &amp; Laravel in 2018, scaling Magento storefronts,
-                building Django/React products, and now leading enterprise SaaS teams—I've learned that the best
-                technical decisions come from deeply understanding real-world workflows.
-              </p>
-              <blockquote class="human-quote">
-                "Great engineering isn't about adding complexity—it's about keeping data models clean, APIs predictable,
-                and the whole team unblocked from day one to production."
-              </blockquote>
-            </div>
+        <div class="services-grid" id="services-container"></div>
 
-            <div class="cap-wide-diagram" aria-hidden="true">
-              <svg viewBox="0 0 220 170" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <polygon points="110,18 184,52 110,86 36,52" fill="rgba(5,150,105,0.12)" stroke="var(--primary)" stroke-width="1.4" />
-                <polygon points="110,56 184,90 110,124 36,90" fill="rgba(20,184,166,0.12)" stroke="var(--accent)" stroke-width="1.4" />
-                <polygon points="110,94 184,128 110,162 36,128" fill="rgba(16,185,129,0.12)" stroke="var(--accent-emerald)" stroke-width="1.4" />
-                <text x="110" y="56" text-anchor="middle" font-size="10" font-family="monospace" fill="var(--primary)">People &amp; Workflows</text>
-                <text x="110" y="94" text-anchor="middle" font-size="10" font-family="monospace" fill="var(--accent)">Clean APIs &amp; Auth</text>
-                <text x="110" y="132" text-anchor="middle" font-size="10" font-family="monospace" fill="var(--accent-emerald)">Resilient Data &amp; Cloud</text>
-              </svg>
-            </div>
-          </article>
-
-          <div class="cap-side-stack">
-            <article class="cap-side-card card spotlight">
-              <div class="side-card-head">
-                <span class="side-badge primary">01</span>
-                <h3>Thoughtful Architecture</h3>
-              </div>
-              <ul>
-                <li>Schema-based multi-tenancy &amp; relational modeling</li>
-                <li>RBAC, OTP flows, Microsoft Entra ID &amp; third-party APIs</li>
-              </ul>
-            </article>
-
-            <article class="cap-side-card card spotlight">
-              <div class="side-card-head">
-                <span class="side-badge cool">02</span>
-                <h3>Team &amp; Release Calm</h3>
-              </div>
-              <ul>
-                <li>Technical planning, task breakdown &amp; mentoring</li>
-                <li>Hands-on debugging, QA/UAT &amp; VAPT readiness</li>
-              </ul>
-            </article>
+        <!-- 5-Step Engineering Process -->
+        <div class="process-box card">
+          <div class="process-head">
+            <span class="section-eyebrow">WORK PROCESS</span>
+            <h3>How I Take Systems From Idea to Production</h3>
           </div>
-        </div>
-
-        <div class="kpi-row">
-          <div class="kpi-card card spotlight">
-            <strong>9+</strong>
-            <span>Years Building Software</span>
-          </div>
-          <div class="kpi-card card spotlight">
-            <strong>12+</strong>
-            <span>Enterprise &amp; SaaS Projects</span>
-          </div>
-          <div class="kpi-card card spotlight">
-            <strong>Lead</strong>
-            <span>Current Team Role</span>
-          </div>
-          <div class="kpi-card card spotlight">
-            <strong>4</strong>
-            <span>Engineering Teams</span>
-          </div>
+          <div class="process-track" id="process-container"></div>
         </div>
       </div>
     </section>
 
-    <!-- 02 / Technical Stack -->
+    <!-- Technical Stack & Proficiency -->
     <section class="section section-alt" id="skills" aria-labelledby="skills-heading">
       <div class="container">
         <div class="section-header">
-          <span class="section-eyebrow">02 / TOOLKIT</span>
+          <span class="section-eyebrow">EXPERTISE</span>
           <h2 id="skills-heading" class="section-title">
-            Tools I work with <em class="serif-accent">every day</em>
+            Skills &amp; <em class="serif-accent">Technologies</em>
           </h2>
         </div>
+
+        <!-- Core Proficiency Progress Cards (Image 3 style) -->
+        <div class="proficiency-grid" id="proficiency-container"></div>
 
         <div class="filter-bar" id="skill-filters" role="tablist" aria-label="Skill categories"></div>
         <div class="skills-grid" id="skills-container"></div>
       </div>
     </section>
 
-    <!-- 03 / Career -->
-    <section class="section" id="experience" aria-labelledby="experience-heading">
+    <!-- Featured & Additional Projects -->
+    <section class="section" id="projects" aria-labelledby="projects-heading">
       <div class="container">
-        <div class="section-header">
-          <span class="section-eyebrow">03 / JOURNEY</span>
-          <h2 id="experience-heading" class="section-title">
-            Where I've <em class="serif-accent">contributed</em>
-          </h2>
+        <div class="section-header section-header-row">
+          <div>
+            <span class="section-eyebrow">FEATURED PROJECTS</span>
+            <h2 id="projects-heading" class="section-title">
+              Some Things I've <em class="serif-accent">Built</em>
+            </h2>
+          </div>
+          <div class="filter-bar compact" id="project-filters" role="tablist" aria-label="Project categories"></div>
         </div>
 
-        <div class="career-list" id="experience-container"></div>
-      </div>
-    </section>
-
-    <!-- 04 / Projects -->
-    <section class="section section-alt" id="projects" aria-labelledby="projects-heading">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-eyebrow">04 / SELECTED WORK</span>
-          <h2 id="projects-heading" class="section-title">
-            Software in <em class="serif-accent">production</em>
-          </h2>
-        </div>
-
-        <div class="filter-bar" id="project-filters" role="tablist" aria-label="Project categories"></div>
         <div class="projects-grid" id="projects-container"></div>
       </div>
     </section>
 
-    <!-- 05 / Education & Credentials -->
-    <section class="section" id="education" aria-labelledby="education-heading">
+    <!-- Journey, Experience & Credentials -->
+    <section class="section section-alt" id="experience" aria-labelledby="experience-heading">
       <div class="container">
-        <div class="section-header">
-          <span class="section-eyebrow">05 / CREDENTIALS</span>
-          <h2 id="education-heading" class="section-title">
-            Education &amp; <em class="serif-accent">roots</em>
+        <div class="section-header centered">
+          <span class="section-eyebrow">JOURNEY &amp; ACHIEVEMENTS</span>
+          <h2 id="experience-heading" class="section-title">
+            Milestones That <em class="serif-accent">Matter</em>
           </h2>
         </div>
 
-        <div class="education-grid" id="education-container"></div>
+        <!-- Horizontal Milestone Strip (Image 2 style) -->
+        <div class="milestones-track" id="milestones-container"></div>
+
+        <!-- Detailed Work Experience Cards -->
+        <div class="career-list" id="experience-container"></div>
+
+        <!-- Education & Credentials -->
+        <div class="credentials-block" id="education">
+          <div class="section-header">
+            <span class="section-eyebrow">CREDENTIALS</span>
+            <h3 class="section-subtitle">Education &amp; Languages</h3>
+          </div>
+          <div class="education-grid" id="education-container"></div>
+        </div>
       </div>
     </section>
 
-    <!-- 06 / Contact -->
+    <!-- FAQ Section -->
+    <section class="section" id="faq" aria-labelledby="faq-heading">
+      <div class="container faq-layout">
+        <div class="faq-intro">
+          <span class="section-eyebrow">FAQS</span>
+          <h2 id="faq-heading" class="section-title">
+            Frequently Asked <em class="serif-accent">Questions</em>
+          </h2>
+          <p class="about-text">
+            Quick answers about my technical stack, team leadership experience, and how we can work together.
+          </p>
+          <button type="button" class="btn btn-outline btn-sm" id="print-resume">
+            Print / Download CV
+          </button>
+        </div>
+
+        <div class="faq-list" id="faq-container"></div>
+      </div>
+    </section>
+
+    <!-- CTA Banner + Contact Form -->
     <section class="section section-alt" id="contact" aria-labelledby="contact-heading">
       <div class="container">
-        <div class="section-header">
-          <span class="section-eyebrow">06 / SAY HELLO</span>
-          <h2 id="contact-heading" class="section-title">
-            Let's build something <em class="serif-accent">meaningful</em> together
-          </h2>
+        <div class="cta-banner card">
+          <div class="cta-banner-copy">
+            <span class="section-eyebrow">LET'S WORK TOGETHER</span>
+            <h2 id="contact-heading" class="section-title">
+              Have a Project or Role <em class="serif-accent">in Mind?</em>
+            </h2>
+            <p>Let's bring your ideas to life. Reach out directly or send a message below.</p>
+          </div>
+          <div class="cta-banner-meta">
+            <button type="button" class="cta-contact-pill" data-copy="smohanrajcse94@gmail.com">
+              <span class="meta-k">Email</span>
+              <strong>smohanrajcse94@gmail.com</strong>
+            </button>
+            <button type="button" class="cta-contact-pill" data-copy="+91 9677498497">
+              <span class="meta-k">Phone</span>
+              <strong>+91 9677498497</strong>
+            </button>
+            <a href="#contact-form" class="btn btn-primary">
+              <span>Send Message</span>
+              <span aria-hidden="true">&nearr;</span>
+            </a>
+          </div>
         </div>
 
         <div class="contact-grid">
           <div class="contact-info card spotlight">
+            <h3>Direct Channels</h3>
             <p class="contact-lead">
-              Whether you're scaling a multi-tenant SaaS platform, looking for a hands-on Development Team Lead, or just
-              want to exchange engineering ideas—I'd love to hear from you.
+              Based in Salem, Tamil Nadu, India (working across Coimbatore &amp; remote teams). Fluent in Tamil &amp; English.
             </p>
-
             <ul class="contact-list">
               <li>
                 <span class="contact-icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
                 </span>
                 <div>
-                  <span class="contact-label">Based In</span>
-                  <strong>Salem, Tamil Nadu, IN</strong>
+                  <span class="contact-label">Location</span>
+                  <strong>Salem &bull; Coimbatore, Tamil Nadu, India</strong>
                 </div>
               </li>
               <li>
@@ -402,11 +424,6 @@
                 </div>
               </li>
             </ul>
-
-            <div class="contact-cta-row">
-              <a href="mailto:smohanrajcse94@gmail.com" class="btn btn-secondary btn-sm">Email Directly</a>
-              <a href="tel:+919677498497" class="btn btn-outline btn-sm">Call Now</a>
-            </div>
           </div>
 
           <form class="contact-form card spotlight" id="contact-form" novalidate>
@@ -421,12 +438,12 @@
               </div>
             </div>
             <div class="form-group">
-              <label for="message-subject">What are we building?</label>
-              <input type="text" id="message-subject" name="subject" placeholder="Engineering Leadership / SaaS Project" required />
+              <label for="message-subject">Subject</label>
+              <input type="text" id="message-subject" name="subject" placeholder="Engineering Leadership / SaaS Collaboration" required />
             </div>
             <div class="form-group">
               <label for="message-body">Message</label>
-              <textarea id="message-body" name="message" rows="4" placeholder="Hi Mohanraj, I'd love to chat about..." required></textarea>
+              <textarea id="message-body" name="message" rows="4" placeholder="Hi Mohanraj, I'd love to discuss..." required></textarea>
             </div>
             <button type="submit" class="btn btn-primary btn-full">
               <span>Send Message</span>
@@ -439,10 +456,50 @@
     </section>
   </main>
 
+  <!-- 4-Column Footer -->
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <p>&copy; <span id="current-year"></span> Mohanraj S &bull; Crafted in Salem, India.</p>
-      <a href="#top" class="back-to-top" id="back-to-top">Back to top &uarr;</a>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#top" class="brand" aria-label="Back to top">
+            <span class="brand-mark" aria-hidden="true">MS</span>
+            <span class="brand-text">
+              <strong>Mohanraj S</strong>
+            </span>
+          </a>
+          <p>Building scalable enterprise platforms and multi-tenant SaaS products with calm engineering leadership.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <a href="#hero">Home</a>
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
+          <a href="#experience">Journey</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Expertise</h4>
+          <a href="#services">Team Leadership</a>
+          <a href="#services">Multi-Tenant SaaS</a>
+          <a href="#services">Full Stack APIs</a>
+          <a href="#services">Database Design</a>
+          <a href="#services">Cloud &amp; VAPT</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Connect</h4>
+          <a href="mailto:smohanrajcse94@gmail.com">smohanrajcse94@gmail.com</a>
+          <a href="tel:+919677498497">+91 9677498497</a>
+          <a href="https://github.com/Mohanraj9677" target="_blank" rel="noopener noreferrer">GitHub (@Mohanraj9677)</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; <span id="current-year"></span> Mohanraj S &bull; Crafted in Salem, India.</p>
+        <a href="#top" class="back-to-top" id="back-to-top">Back to top &uarr;</a>
+      </div>
     </div>
   </footer>
 
@@ -462,7 +519,7 @@
   <!-- Toast Notification -->
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="js/data.js?v=8"></script>
-  <script src="js/main.js?v=13"></script>
+  <script src="js/data.js?v=14"></script>
+  <script src="js/main.js?v=14"></script>
 </body>
 </html>
